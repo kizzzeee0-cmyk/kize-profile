@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-11-28T09:48:04.381Z",
+    "updated_at": "2026-11-28T14:40:31.025Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-11-26T18:09:10.379Z"
+    "upbo_updated_at": "2026-11-28T14:40:31.025Z"
   },
   "site_settings": [
     {
@@ -2552,6 +2552,17 @@
       "sort_order": 1,
       "created_at": "2026-11-26T18:09:10.379Z",
       "updated_at": "2026-11-26T18:09:10.379Z"
+    },
+    {
+      "id": "35550d07-6fe8-4890-a96f-038f411fb24f",
+      "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
+      "item_id": "afbe6a1d-d2a0-45a6-a717-a7ecf767c429",
+      "result_label": "남라네컷",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 8,
+      "created_at": "2026-11-28T14:40:31.025Z",
+      "updated_at": "2026-11-28T14:40:31.025Z"
     }
   ],
   "upbo_items": [
@@ -2893,6 +2904,18 @@
         "result_id": "6fc4f483-b60b-4f1a-b03b-6431ac038eb9"
       },
       "created_at": "2026-11-26T18:09:10.379Z"
+    },
+    {
+      "id": "68131b53-31b8-4bb5-b543-d49924d516cc",
+      "action": "manual_increment",
+      "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
+      "item_id": "afbe6a1d-d2a0-45a6-a717-a7ecf767c429",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "35550d07-6fe8-4890-a96f-038f411fb24f"
+      },
+      "created_at": "2026-11-28T14:40:31.025Z"
     }
   ],
   "weflab_mappings": [],
