@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-11-30T19:16:27.619Z",
+    "updated_at": "2026-11-30T19:16:36.965Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-11-30T19:16:27.619Z"
+    "upbo_updated_at": "2026-11-30T19:16:36.965Z"
   },
   "site_settings": [
     {
@@ -2500,17 +2500,6 @@
       "updated_at": "2026-11-11T20:08:15.490Z"
     },
     {
-      "id": "b0c0d0a7-32d8-447d-918b-79f3fc8f7d17",
-      "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
-      "item_id": "c3542cf4-f29b-4342-9f39-30aed04724ca",
-      "result_label": "C 의상 단컷",
-      "quantity": 2,
-      "note": "",
-      "sort_order": 4,
-      "created_at": "2026-11-22T23:46:11.354Z",
-      "updated_at": "2026-11-25T13:04:05.904Z"
-    },
-    {
       "id": "be646437-e12f-46ec-ae5f-24d95f51bccb",
       "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
       "item_id": "09fc726e-db82-46a6-b424-10377e3d19ff",
@@ -2747,6 +2736,18 @@
       "status": "completed",
       "person_name_encrypted": "v1.3PBYvtTOxkGLHztYmprJyCQKAvPr5_V77fqcyfkVVuTqaePLJBkCzQ",
       "person_soop_id_encrypted": "v1.XUIcg-9c6EGdkE7E9Jv3iW5YBYKy740_ochVSOfqnq3PFddSR7s63A"
+    },
+    {
+      "id": "cfb75939-44f4-41f0-a293-2da9c55d7ae0",
+      "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
+      "item_id": "c3542cf4-f29b-4342-9f39-30aed04724ca",
+      "item_name": "C 의상 단컷",
+      "quantity": 2,
+      "completed_at": "2026-11-30T19:16:36.965Z",
+      "reversed_at": null,
+      "status": "completed",
+      "person_name_encrypted": "v1.r671570LudjEFyVbwkcFmAjrJeqkp1Bh2Gb-DdtMaHrLyvXJB1EOoA",
+      "person_soop_id_encrypted": "v1.2OW87d7x-sZ2bz4H3FGvtFaz2ExNPPqYx_jVyUdz7lyGJWLmDx3G7g"
     }
   ],
   "upbo_audit_log": [
@@ -3037,6 +3038,18 @@
         "completion_id": "096c1291-9e6b-49ee-ba0e-3b4cc492abf7"
       },
       "created_at": "2026-11-30T19:16:27.619Z"
+    },
+    {
+      "id": "800f9d51-ef85-49fe-ae4a-1ba5e4409ff8",
+      "action": "complete",
+      "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
+      "item_id": "c3542cf4-f29b-4342-9f39-30aed04724ca",
+      "quantity": 2,
+      "source": "admin",
+      "detail": {
+        "completion_id": "cfb75939-44f4-41f0-a293-2da9c55d7ae0"
+      },
+      "created_at": "2026-11-30T19:16:36.965Z"
     }
   ],
   "weflab_mappings": [],
