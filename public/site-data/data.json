@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-11-30T19:49:41.611Z",
+    "updated_at": "2026-11-30T19:49:44.535Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-11-30T19:49:41.611Z"
+    "upbo_updated_at": "2026-11-30T19:49:44.535Z"
   },
   "site_settings": [
     {
@@ -2313,17 +2313,6 @@
       "updated_at": "2026-11-09T04:43:58.843Z"
     },
     {
-      "id": "f2d14f49-2cfd-4cab-adb2-4c355df257a6",
-      "person_id": "6eb9315f-ede7-4c37-a1f0-1de5f247cb36",
-      "item_id": "6a4bfb80-bcb9-42e1-924d-5afecbc0db6b",
-      "result_label": "B 의상 단컷",
-      "quantity": 1,
-      "note": "",
-      "sort_order": 3,
-      "created_at": "2026-11-09T04:44:05.614Z",
-      "updated_at": "2026-11-09T04:44:05.614Z"
-    },
-    {
       "id": "2bf68de3-eb85-4da4-b61d-feb9e18f7c7d",
       "person_id": "65c00a8a-f7fc-40ba-bd86-58f3a2ce7f9f",
       "item_id": "eaec99f5-6e94-4c31-9881-ce32e8597a61",
@@ -2762,6 +2751,18 @@
       "status": "completed",
       "person_name_encrypted": "v1.Bn8nmultGRiBwzJ9bpfkeiVZpk9c72AkAuG4aixZYKAd",
       "person_soop_id_encrypted": "v1.crNTnkMWG5SFUaOBvypOoakCWi_7L-OGeJo3yVgt8tRAUNaeV10"
+    },
+    {
+      "id": "309e9dd0-98e3-4b40-9c58-4c8e3fde9aa7",
+      "person_id": "6eb9315f-ede7-4c37-a1f0-1de5f247cb36",
+      "item_id": "6a4bfb80-bcb9-42e1-924d-5afecbc0db6b",
+      "item_name": "B 의상 단컷",
+      "quantity": 1,
+      "completed_at": "2026-11-30T19:49:44.535Z",
+      "reversed_at": null,
+      "status": "completed",
+      "person_name_encrypted": "v1.YwLdQt0RqR7NmSeawNoJmE9ORRbd-oZ19yAYRMrIv7CP",
+      "person_soop_id_encrypted": "v1.UN0EaUm9By83hZrietyDK8sdh1AC6emvA--isYthQegiqnbcOkQ"
     }
   ],
   "upbo_audit_log": [
@@ -3232,6 +3233,18 @@
         "completion_id": "b758fe48-99c7-4c0d-96fb-3b08361936d8"
       },
       "created_at": "2026-11-30T19:49:41.611Z"
+    },
+    {
+      "id": "6985b4ff-9287-46a2-a8b2-a966b8f692d3",
+      "action": "complete",
+      "person_id": "6eb9315f-ede7-4c37-a1f0-1de5f247cb36",
+      "item_id": "6a4bfb80-bcb9-42e1-924d-5afecbc0db6b",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "completion_id": "309e9dd0-98e3-4b40-9c58-4c8e3fde9aa7"
+      },
+      "created_at": "2026-11-30T19:49:44.535Z"
     }
   ],
   "weflab_mappings": [],
