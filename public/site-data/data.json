@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-11-30T20:12:14.954Z",
+    "updated_at": "2026-11-30T20:12:18.996Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-11-30T20:12:14.954Z"
+    "upbo_updated_at": "2026-11-30T20:12:18.996Z"
   },
   "site_settings": [
     {
@@ -2302,17 +2302,6 @@
       "updated_at": "2026-11-11T20:07:01.125Z"
     },
     {
-      "id": "3882e874-e8ff-4ba5-a056-550c01842c04",
-      "person_id": "65c00a8a-f7fc-40ba-bd86-58f3a2ce7f9f",
-      "item_id": "512747b9-6ac1-40a1-8f4a-05bdba1473ec",
-      "result_label": "마크즉석방셀",
-      "quantity": 1,
-      "note": "",
-      "sort_order": 16,
-      "created_at": "2026-11-11T20:07:14.540Z",
-      "updated_at": "2026-11-11T20:07:14.540Z"
-    },
-    {
       "id": "4e10fb2d-b4db-4c8e-a9c4-421d63ffc1c9",
       "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
       "item_id": "afbe6a1d-d2a0-45a6-a717-a7ecf767c429",
@@ -2766,6 +2755,18 @@
       "status": "completed",
       "person_name_encrypted": "v1.yffcRSQ8p-xtnz8xF3zlD1dv22iOhBqvxY2kGc6WgUxvgdKp7tuCpA",
       "person_soop_id_encrypted": "v1.qrtYxxpskb5LziKClkU6yOOn9oiQntC8Dqw-7PT9nyRf76DYifI"
+    },
+    {
+      "id": "73010921-7d03-4191-8e68-6df6b2cd66c2",
+      "person_id": "65c00a8a-f7fc-40ba-bd86-58f3a2ce7f9f",
+      "item_id": "512747b9-6ac1-40a1-8f4a-05bdba1473ec",
+      "item_name": "마크즉석방셀",
+      "quantity": 1,
+      "completed_at": "2026-11-30T20:12:18.996Z",
+      "reversed_at": null,
+      "status": "completed",
+      "person_name_encrypted": "v1.jaP1UMq46iDL-Gc_fDbZcpTHz5HGwMtNdPdoxN0O0IlbvuSD3GM5Zw",
+      "person_soop_id_encrypted": "v1.7aO_lS8qlEGZlXdsE-27YM6Squ5cvLIe_SLxU5CovFMZ3PcqfUU"
     }
   ],
   "upbo_audit_log": [
@@ -3284,6 +3285,18 @@
         "completion_id": "fcaa8e35-a802-4a62-a61f-b7d005c1cdf0"
       },
       "created_at": "2026-11-30T20:12:14.954Z"
+    },
+    {
+      "id": "0cc32ca3-8288-4d84-84c7-680a80595b05",
+      "action": "complete",
+      "person_id": "65c00a8a-f7fc-40ba-bd86-58f3a2ce7f9f",
+      "item_id": "512747b9-6ac1-40a1-8f4a-05bdba1473ec",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "completion_id": "73010921-7d03-4191-8e68-6df6b2cd66c2"
+      },
+      "created_at": "2026-11-30T20:12:18.996Z"
     }
   ],
   "weflab_mappings": [],
