@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-11-30T20:12:18.996Z",
+    "updated_at": "2026-11-30T20:17:09.904Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-11-30T20:12:18.996Z"
+    "upbo_updated_at": "2026-11-30T20:17:09.904Z"
   },
   "site_settings": [
     {
@@ -2291,28 +2291,6 @@
       "updated_at": "2026-11-09T04:43:39.615Z"
     },
     {
-      "id": "67939ed2-0a10-492e-afbe-eaec82463c61",
-      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
-      "item_id": "fc28918e-6df1-4f15-b395-f3d08eee1066",
-      "result_label": "빼빼로데이 단컷",
-      "quantity": 1,
-      "note": "",
-      "sort_order": 14,
-      "created_at": "2026-11-11T20:07:01.125Z",
-      "updated_at": "2026-11-11T20:07:01.125Z"
-    },
-    {
-      "id": "4e10fb2d-b4db-4c8e-a9c4-421d63ffc1c9",
-      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
-      "item_id": "afbe6a1d-d2a0-45a6-a717-a7ecf767c429",
-      "result_label": "남라네컷",
-      "quantity": 1,
-      "note": "",
-      "sort_order": 8,
-      "created_at": "2026-11-11T20:07:28.236Z",
-      "updated_at": "2026-11-11T20:07:28.236Z"
-    },
-    {
       "id": "c93d2834-0a27-4d71-8bad-70b95741a9c1",
       "person_id": "a7ccb376-74a0-4278-b01d-8321e400d575",
       "item_id": "4dc72db5-b716-4180-8fa7-21c82a780ec6",
@@ -2767,6 +2745,30 @@
       "status": "completed",
       "person_name_encrypted": "v1.jaP1UMq46iDL-Gc_fDbZcpTHz5HGwMtNdPdoxN0O0IlbvuSD3GM5Zw",
       "person_soop_id_encrypted": "v1.7aO_lS8qlEGZlXdsE-27YM6Squ5cvLIe_SLxU5CovFMZ3PcqfUU"
+    },
+    {
+      "id": "6060b513-b3ed-470d-a78a-a82c195ccb12",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "fc28918e-6df1-4f15-b395-f3d08eee1066",
+      "item_name": "빼빼로데이 단컷",
+      "quantity": 1,
+      "completed_at": "2026-11-30T20:17:09.904Z",
+      "reversed_at": null,
+      "status": "completed",
+      "person_name_encrypted": "v1.a9AO_6WKG_xYGX5IaksftgLC5XO-hNvm4UBdvHpoGa0_R6mgkqp2ew",
+      "person_soop_id_encrypted": "v1.mMIYVVQPZfMl7HFWurZH1WO-CcX6Gk-0TKYXODf8LYOKAuln"
+    },
+    {
+      "id": "2a010b2a-4001-4df2-874d-c3f12d561206",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "afbe6a1d-d2a0-45a6-a717-a7ecf767c429",
+      "item_name": "남라네컷",
+      "quantity": 1,
+      "completed_at": "2026-11-30T20:17:09.904Z",
+      "reversed_at": null,
+      "status": "completed",
+      "person_name_encrypted": "v1.OtMLdshFvIakC_AIOBpQdtQGbW2ksbiH8nk46ZF8AVu3wFW1im-l1Q",
+      "person_soop_id_encrypted": "v1.92FFTScShqWJkWf5EbltncpeTY2Lf-0ZFC-9EDYMa_FL0qDG"
     }
   ],
   "upbo_audit_log": [
@@ -3297,6 +3299,30 @@
         "completion_id": "73010921-7d03-4191-8e68-6df6b2cd66c2"
       },
       "created_at": "2026-11-30T20:12:18.996Z"
+    },
+    {
+      "id": "3eb79be3-5dc1-49d6-9ee6-d14dfbc84dad",
+      "action": "complete",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "fc28918e-6df1-4f15-b395-f3d08eee1066",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "completion_id": "6060b513-b3ed-470d-a78a-a82c195ccb12"
+      },
+      "created_at": "2026-11-30T20:17:09.904Z"
+    },
+    {
+      "id": "2a79075c-782c-4542-a7a6-7164ce9d4ae5",
+      "action": "complete",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "afbe6a1d-d2a0-45a6-a717-a7ecf767c429",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "completion_id": "2a010b2a-4001-4df2-874d-c3f12d561206"
+      },
+      "created_at": "2026-11-30T20:17:09.904Z"
     }
   ],
   "weflab_mappings": [],
