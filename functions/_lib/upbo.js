@@ -319,11 +319,15 @@ export function processRouletteEvent(data, rawEvent, options = {}) {
   }
 }
 
-export function completeUpbo(data, personId, itemId, requestedQuantity) {
+export function completeUpbo(data, personId, itemId, requestedQuantity, resultId = null) {
   ensureUpboOperationalData(data)
   const person = data.upbo_people.find(row => String(row.id) === String(personId))
   const item = data.upbo_items.find(row => String(row.id) === String(itemId))
-  const result = data.upbo_results.find(row => String(row.person_id) === String(personId) && String(row.item_id || '') === String(itemId))
+  const result = data.upbo_results.find(row => String(row.person_id) === String(personId) && (
+    resultId == null
+      ? String(row.item_id || '') === String(itemId)
+      : String(row.id) === String(resultId) && (row.item_id ? String(row.item_id) === String(itemId) : row.result_label === item?.name)
+  ))
 
   if (!person || !item || !result) throw Object.assign(new Error('완료 처리할 업보를 찾지 못했습니다.'), { status: 404 })
   const current = Math.max(0, Number(result.quantity || 0))
@@ -361,6 +365,27 @@ export function completeUpbo(data, personId, itemId, requestedQuantity) {
   })
 
   return completion
+}
+
+// Complete the exact viewer snapshot in one atomic store mutation. A stale
+// confirmation (including a newly received roulette reward) must not be applied.
+export function completeAllUpbo(data, personId, expectedResults) {
+  ensureUpboOperationalData(data)
+  const person = data.upbo_people.find(row => String(row.id) === String(personId || ''))
+  if (!person) throw Object.assign(new Error('시청자를 찾지 못했습니다.'), { status: 404 })
+  const pending = data.upbo_results.filter(row => String(row.person_id) === String(person.id) && Number(row.quantity || 0) > 0)
+  const expected = new Map(Array.isArray(expectedResults) ? expectedResults.map(row => [String(row?.id || ''), Number(row?.quantity)]) : [])
+  if (!pending.length || expected.size !== pending.length || pending.some(row => expected.get(String(row.id)) !== Number(row.quantity))) {
+    throw Object.assign(new Error('미처리 업보가 변경되었습니다. 최신 목록을 확인하고 다시 시도해 주세요.'), { status: 409 })
+  }
+  const targets = pending.map(row => {
+    const item = data.upbo_items.find(item => row.item_id ? String(item.id) === String(row.item_id) : item.name === row.result_label)
+    if (!item || !Number.isSafeInteger(Number(row.quantity))) {
+      throw Object.assign(new Error('연결된 업보 항목 또는 수량을 확인해 주세요. 아무 항목도 완료 처리되지 않았습니다.'), { status: 400 })
+    }
+    return { id: row.id, itemId: item.id, quantity: Number(row.quantity) }
+  })
+  return targets.map(target => completeUpbo(data, person.id, target.itemId, target.quantity, target.id))
 }
 
 export function undoCompletion(data, completionId) {

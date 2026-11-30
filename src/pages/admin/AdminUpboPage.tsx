@@ -324,6 +324,8 @@ export default function AdminUpboPage() {
   const selectedPerson = people.find(person => person.id === selectedPersonId)
   const selectedResults = (resultMap.get(selectedPersonId) || []).sort((a, b) => Number(b.quantity || 0) - Number(a.quantity || 0))
 
+  const selectedTotal = selectedResults.reduce((sum, row) => sum + Number(row.quantity || 0), 0)
+
   const adminViewerRows = useMemo(() => {
     const q = query.trim().toLocaleLowerCase()
     return people
@@ -484,7 +486,7 @@ export default function AdminUpboPage() {
   }
 
   async function complete(result: UpboResult, quantity: number) {
-    if (!selectedPersonId) return
+    if (!selectedPersonId || busyItemId || busy) return
     const targetItemId = result.item_id || items.find(item => item.name === result.result_label)?.id
     if (!targetItemId) { setError('연결된 업보 항목을 찾지 못했습니다.'); return }
     const fullCompletion = quantity >= Number(result.quantity || 0)
@@ -504,7 +506,29 @@ export default function AdminUpboPage() {
     finally { setBusyItemId(null) }
   }
 
+  async function completeAll() {
+    if (!selectedPerson || !selectedResults.length || busyItemId || busy || undo) return
+    const name = selectedPerson.soop_name
+    if (!window.confirm(name + '님의 미처리 업보 ' + selectedTotal + '개를 모두 완료 처리할까요?')) return
+    setBusyItemId('__complete_all__')
+    setMessage(null); setError(null)
+    try {
+      const payload = await postJson<{ completions: UpboCompletion[] }>('/api/admin/upbo-actions', {
+        action: 'complete_all',
+        person_id: selectedPerson.id,
+        expected_results: selectedResults.map(row => ({ id: row.id, quantity: Number(row.quantity) })),
+      })
+      await load()
+      const total = payload.completions.reduce((sum, row) => sum + Number(row.quantity || 0), 0)
+      setMessage(name + '님의 모든 업보 ' + total + '개를 완료 처리했습니다. 완료 · 변경 내역에서 복구할 수 있습니다.')
+    } catch (e) {
+      await load()
+      setError(e instanceof Error ? e.message : '모든 업보 완료 처리 실패')
+    } finally { setBusyItemId(null) }
+  }
+
   async function undoCompletion(completion: UpboCompletion) {
+    if (busyItemId || busy) return
     setBusy(true)
     try {
       await postJson('/api/admin/upbo-actions', { action: 'undo_completion', completion_id: completion.id })
@@ -598,7 +622,7 @@ export default function AdminUpboPage() {
           <button type="button" className="admin-secondary compact" onClick={() => openNote(selectedPerson)}>메모 {selectedPerson.admin_note ? '수정' : '작성'}</button>
         </div>}
 
-        {selectedPerson && <div className="upbo-pending-section"><div className="upbo-section-caption"><strong>미처리 업보</strong><span>총 {selectedResults.reduce((sum, row) => sum + Number(row.quantity || 0), 0)}개</span></div>
+        {selectedPerson && <div className="upbo-pending-section"><div className="upbo-section-caption"><strong>미처리 업보</strong><span>총 {selectedTotal}개</span><button type="button" className="admin-primary compact" disabled={!selectedResults.length || Boolean(busyItemId) || busy || Boolean(undo)} onClick={() => void completeAll()}>{busyItemId === '__complete_all__' ? '처리 중...' : '모든 업보 완료'}</button></div>
           {selectedResults.length ? selectedResults.map(result => {
             const quantity = Number(result.quantity || 0)
             const completionValue = Math.max(1, Math.min(quantity, completionQty[result.id] || 1))
@@ -611,7 +635,7 @@ export default function AdminUpboPage() {
                 : <>
                   <button type="button" className="admin-secondary compact" disabled={Boolean(busyItemId)} onClick={() => void complete(result, 1)}>1개 완료</button>
                   {quantity > 1 && <button type="button" className="admin-secondary compact" disabled={Boolean(busyItemId)} onClick={() => void complete(result, quantity)}>전체 완료</button>}
-                  {quantity > 1 && <div className="upbo-partial-complete"><input type="number" min="1" max={quantity} value={completionValue} onChange={e => setCompletionQty(value => ({ ...value, [result.id]: Math.max(1, Math.min(quantity, Number(e.target.value) || 1)) }))}/><button type="button" className="admin-primary compact" onClick={() => void complete(result, completionValue)}>완료</button></div>}
+                  {quantity > 1 && <div className="upbo-partial-complete"><input type="number" min="1" max={quantity} value={completionValue} onChange={e => setCompletionQty(value => ({ ...value, [result.id]: Math.max(1, Math.min(quantity, Number(e.target.value) || 1)) }))}/><button type="button" className="admin-primary compact" disabled={Boolean(busyItemId) || busy} onClick={() => void complete(result, completionValue)}>완료</button></div>}
                 </>}
             </div>
           }) : <p className="admin-empty">현재 미처리 업보가 없습니다.</p>}

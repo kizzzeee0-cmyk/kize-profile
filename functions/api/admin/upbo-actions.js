@@ -1,7 +1,7 @@
 import { requireAdmin } from '../../_lib/auth.js'
 import { json, errorJson } from '../../_lib/http.js'
 import { mutateStoreAtomic } from '../../_lib/store.js'
-import { completeUpbo, ensureUpboOperationalData, markUpboUpdated, undoCompletion } from '../../_lib/upbo.js'
+import { completeAllUpbo, completeUpbo, ensureUpboOperationalData, markUpboUpdated, undoCompletion } from '../../_lib/upbo.js'
 import { encryptSecret } from '../../_lib/secret.js'
 
 export async function onRequestPost({ request, env }) {
@@ -23,6 +23,22 @@ export async function onRequestPost({ request, env }) {
         return response
       }, '[CF-Pages-Skip] Complete upbo delivery')
       return json({ ok: true, completion: atomic.result })
+    }
+
+    if (action === 'complete_all') {
+      const atomic = await mutateStoreAtomic(env, async data => {
+        const completions = completeAllUpbo(data, body.person_id, body.expected_results)
+        const responses = []
+        for (const completion of completions) {
+          responses.push({ ...completion })
+          completion.person_name_encrypted = await encryptSecret(env, completion.person_name || '')
+          completion.person_soop_id_encrypted = await encryptSecret(env, completion.person_soop_id || '')
+          delete completion.person_name
+          delete completion.person_soop_id
+        }
+        return responses
+      }, '[CF-Pages-Skip] Complete all pending upbo for viewer')
+      return json({ ok: true, completions: atomic.result })
     }
 
     if (action === 'undo_completion') {
