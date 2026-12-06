@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-06T01:43:50.508Z",
+    "updated_at": "2026-12-06T01:44:18.274Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2210,6 +2210,18 @@
       "is_visible": true,
       "created_at": "2026-12-06T01:43:50.508Z",
       "updated_at": "2026-12-06T01:43:50.508Z"
+    },
+    {
+      "id": "582aa1bd-d459-4610-a55f-1e330dbfeb67",
+      "name": "헤어 D",
+      "item_type": "hair",
+      "period_type": "monthly",
+      "image_url": "/api/media?path=public%2Fsite-media%2Fwardrobe_items%2F1796521453548-47ab2682e8-Screenshot_323-crop.png",
+      "description": "",
+      "sort_order": 17,
+      "is_visible": true,
+      "created_at": "2026-12-06T01:44:18.274Z",
+      "updated_at": "2026-12-06T01:44:18.274Z"
     }
   ],
   "upbo_people": [
