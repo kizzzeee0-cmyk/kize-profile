@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-06T01:41:19.504Z",
+    "updated_at": "2026-12-06T01:41:48.200Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2162,6 +2162,18 @@
       "is_visible": true,
       "created_at": "2026-12-06T01:41:19.504Z",
       "updated_at": "2026-12-06T01:41:19.504Z"
+    },
+    {
+      "id": "edb29d77-5916-452f-88a9-47529f1bd892",
+      "name": "의상 C",
+      "item_type": "outfit",
+      "period_type": "monthly",
+      "image_url": "/api/media?path=public%2Fsite-media%2Fwardrobe_items%2F1796521302566-e718300f1f-PostFXSpout_2026-12-06-10-35-54-crop.png",
+      "description": "",
+      "sort_order": 13,
+      "is_visible": true,
+      "created_at": "2026-12-06T01:41:48.200Z",
+      "updated_at": "2026-12-06T01:41:48.200Z"
     }
   ],
   "upbo_people": [
