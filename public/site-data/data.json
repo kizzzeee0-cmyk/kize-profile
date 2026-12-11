@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:21:35.585Z",
+    "updated_at": "2026-12-11T10:21:41.411Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2474,13 +2474,13 @@
       "id": "634958c2-8f6e-44d0-b4bf-50bf4fdb4127",
       "soop_name": "출근싫다0_0",
       "soop_id": "dmsqlc09",
-      "profile_image_url": "https://stimg.sooplive.com/LOGO/dm/dmsqlc09/m/dmsqlc09.webp",
+      "profile_image_url": "/api/media?path=public%2Fsite-media%2Fupbo%2F634958c2-8f6e-44d0-b4bf-50bf4fdb4127-1796984497488.webp",
       "note": "",
       "sort_order": 14,
       "is_visible": true,
       "admin_note_encrypted": "",
       "created_at": "2026-12-11T10:21:35.585Z",
-      "updated_at": "2026-12-11T10:21:35.585Z"
+      "updated_at": "2026-12-11T10:21:41.411Z"
     }
   ],
   "upbo_results": [
