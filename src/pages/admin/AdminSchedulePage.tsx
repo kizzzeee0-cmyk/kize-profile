@@ -20,10 +20,46 @@ const emptySchedule = (date = toDateKey(new Date())) => ({
   is_visible: true,
 })
 
+type TimeParts = { period: 'AM' | 'PM'; hour: string; minute: string }
+const parseTime = (time?: string | null): TimeParts => {
+  if (!time) return { period: 'AM', hour: '', minute: '' }
+  const [h, m] = time.split(':').map(Number)
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return { period: 'AM', hour: '', minute: '' }
+  return { period: h >= 12 ? 'PM' : 'AM', hour: String(h % 12 || 12), minute: String(m).padStart(2, '0') }
+}
+function encodeTime(value: TimeParts, label: string): string | null {
+  if (!value.hour && !value.minute) return null
+  const h = Number(value.hour), m = Number(value.minute || '0')
+  if (!value.hour || !Number.isInteger(h) || h < 1 || h > 12 || !Number.isInteger(m) || m < 0 || m > 59) {
+    throw new Error(label + '은 1~12시, 0~59분으로 입력해 주세요.')
+  }
+  return String(h % 12 + (value.period === 'PM' ? 12 : 0)).padStart(2, '0') + ':' + String(m).padStart(2, '0')
+}
+
+function TimeInput({ label, value, onChange, disabled }: { label: string; value: TimeParts; onChange: (value: TimeParts) => void; disabled: boolean }) {
+  const numeric = (text: string) => text.replace(/[^0-9]/g, '').slice(0, 2)
+  return <div className="form-field">
+    <span>{label}</span>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(64px, 1fr) minmax(0, 1fr) auto minmax(0, 1fr)', gap: 6, alignItems: 'center' }}>
+      <select aria-label={label + ' 오전/오후'} disabled={disabled} value={value.period} onChange={e => onChange({ ...value, period: e.target.value as TimeParts['period'] })} style={{ minWidth: 0, width: '100%' }}>
+        <option value="AM">오전</option><option value="PM">오후</option>
+      </select>
+      <input type="text" inputMode="numeric" pattern="[0-9]{1,2}" maxLength={2} aria-label={label + ' 시'} placeholder="시" disabled={disabled} value={value.hour} onChange={e => onChange({ ...value, hour: numeric(e.target.value) })} style={{ minWidth: 0, width: '100%', textAlign: 'center' }}/>
+      <span aria-hidden="true">:</span>
+      <input type="text" inputMode="numeric" pattern="[0-9]{1,2}" maxLength={2} aria-label={label + ' 분'} placeholder="분" disabled={disabled} value={value.minute} onChange={e => onChange({ ...value, minute: numeric(e.target.value) })} style={{ minWidth: 0, width: '100%', textAlign: 'center' }}/>
+    </div>
+  </div>
+}
+
 export default function AdminSchedulePage() {
   const [items, setItems] = useState<ScheduleItem[]>([])
   const [categories, setCategories] = useState<ScheduleCategory[]>([])
   const [form, setForm] = useState<Record<string, any>>(() => emptySchedule())
+  const [startTime, setStartTime] = useState<TimeParts>(() => parseTime())
+  const [endTime, setEndTime] = useState<TimeParts>(() => parseTime())
+  const [selectingDates, setSelectingDates] = useState(false)
+  const [selectedDates, setSelectedDates] = useState<string[]>([])
+  const [bulkDates, setBulkDates] = useState<string[]>([])
   const [editingId, setEditingId] = useState<string | undefined>()
   const [editorOpen, setEditorOpen] = useState(false)
   const [month, setMonth] = useState(() => new Date())
@@ -61,15 +97,27 @@ export default function AdminSchedulePage() {
     return map
   }, [items])
 
-  function openNew(date = toDateKey(new Date())) {
+  function toggleDate(date: string) {
+    setSelectedDates(current => current.includes(date) ? current.filter(day => day !== date) : [...current, date].sort())
+  }
+
+  function openNew(date = toDateKey(new Date()), dates: string[] = []) {
     setEditingId(undefined)
     setForm(emptySchedule(date))
+    setStartTime(parseTime())
+    setEndTime(parseTime())
+    setBulkDates(dates)
     setError(null)
+    setMessage(null)
     setEditorOpen(true)
   }
 
   function openEdit(item: ScheduleItem) {
     setEditingId(item.id)
+    setBulkDates([])
+    setStartTime(parseTime(item.start_time))
+    setEndTime(parseTime(item.end_time))
+    setMessage(null)
     setForm({
       ...item,
       start_time: item.start_time?.slice(0, 5) || '',
@@ -84,23 +132,42 @@ export default function AdminSchedulePage() {
     setBusy(true)
     setMessage(null)
     setError(null)
+    const dates = !editingId && bulkDates.length ? bulkDates : [String(form.schedule_date || '')]
+    const completed: string[] = []
     try {
       const payload = {
         ...form,
-        start_time: form.start_time || null,
-        end_time: form.end_time || null,
+        start_time: encodeTime(startTime, '시작 시간'),
+        end_time: encodeTime(endTime, '종료 시간'),
         category_id: form.category_id || null,
         image_url: form.image_url || null,
         related_url: form.related_url || null,
       }
-      await saveRow('schedules', payload, editingId)
-      setMessage(editingId ? '일정을 수정했습니다.' : '일정을 추가했습니다.')
+      if (dates.some(date => !date)) throw new Error('날짜를 선택해 주세요.')
+      // Save sequentially: the existing API writes the shared JSON store.
+      for (const date of dates) {
+        await saveRow('schedules', { ...payload, schedule_date: date }, editingId)
+        completed.push(date)
+      }
+      setMessage(editingId ? '일정을 수정했습니다.' : dates.length > 1 ? dates.length + '일의 일정을 추가했습니다.' : '일정을 추가했습니다.')
       setEditorOpen(false)
       setEditingId(undefined)
+      setBulkDates([])
+      setSelectedDates([])
+      setSelectingDates(false)
       setForm(emptySchedule(form.schedule_date || toDateKey(new Date())))
       await load()
     } catch (e) {
-      setError(e instanceof Error ? e.message : '저장 실패')
+      const detail = e instanceof Error ? e.message : '저장 실패'
+      if (completed.length && !editingId) {
+        const remaining = dates.filter(date => !completed.includes(date))
+        setBulkDates(remaining)
+        setSelectedDates(remaining)
+        await load()
+        setError(completed.length + '일은 저장되었고, 나머지 ' + remaining.length + '일은 저장되지 않았습니다. 다시 저장하면 남은 날짜만 등록합니다. (' + detail + ')')
+      } else {
+        setError(detail)
+      }
     } finally {
       setBusy(false)
     }
@@ -163,7 +230,16 @@ export default function AdminSchedulePage() {
           <h2>{monthLabel(month)}</h2>
           <button type="button" onClick={() => setMonth(value => new Date(value.getFullYear(), value.getMonth() + 1, 1))} aria-label="다음 달"><AppIcon name="chevron-right" /></button>
         </div>
-        <div className="admin-schedule-today-row"><button className="admin-secondary compact" type="button" onClick={() => setMonth(new Date())}>오늘로 이동</button></div>
+        <div className="admin-schedule-today-row" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <button className="admin-secondary compact" type="button" onClick={() => setMonth(new Date())}>오늘로 이동</button>
+          <button className={selectingDates ? 'admin-primary compact' : 'admin-secondary compact'} type="button" disabled={busy} aria-pressed={selectingDates} onClick={() => { setSelectingDates(!selectingDates); setSelectedDates([]) }}>{selectingDates ? '다중 선택 취소' : '여러 날짜 선택'}</button>
+          {selectingDates && <>
+            <span aria-live="polite">{selectedDates.length}일 선택</span>
+            <button className="admin-secondary compact" type="button" disabled={!selectedDates.length || busy} onClick={() => setSelectedDates([])}>선택 초기화</button>
+            <button className="admin-primary compact" type="button" disabled={!selectedDates.length || busy} onClick={() => openNew(selectedDates[0], selectedDates)}>선택한 {selectedDates.length}일 일정 추가</button>
+          </>}
+        </div>
+        {selectingDates && <p style={{ margin: '8px 0', fontSize: 13 }}>달력에서 등록할 날짜를 클릭하세요. 다시 클릭하면 선택이 해제되며, 다른 달로 이동해도 선택은 유지됩니다.</p>}
         <div className="schedule-legend">
           {categories.filter(category => category.is_visible !== false).map(category => <span key={category.id}><i style={{ background: category.color }} />{category.name}</span>)}
         </div>
@@ -176,26 +252,29 @@ export default function AdminSchedulePage() {
             const dateItems = byDate.get(key) || []
             const sameMonth = date.getMonth() === month.getMonth()
             const isToday = key === toDateKey(new Date())
+            const selected = selectingDates && selectedDates.includes(key)
             return <div
               className={'schedule-day admin-schedule-day ' + (sameMonth ? '' : 'outside ') + (isToday ? 'today' : '')}
               key={key}
-              onDoubleClick={() => openNew(key)}
+              onClick={selectingDates ? () => toggleDate(key) : undefined}
+              onDoubleClick={() => { if (!selectingDates) openNew(key) }}
+              style={selectingDates ? { cursor: 'pointer', ...(selected ? { background: '#E7E2FA', boxShadow: 'inset 0 0 0 2px #8C79C8' } : {}) } : undefined}
             >
-              <span className="schedule-day-number">{date.getDate()}</span>
-              <button
+              {selectingDates ? <button type="button" className="schedule-day-number" aria-label={formatDate(key) + ' 선택'} aria-pressed={selected} onClick={e => { e.stopPropagation(); toggleDate(key) }} style={{ border: 0, background: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer', padding: 0 }}>{date.getDate()}{selected ? ' ✓' : ''}</button> : <span className="schedule-day-number">{date.getDate()}</span>}
+              {!selectingDates && <button
                 className="admin-calendar-add"
                 type="button"
                 aria-label={formatDate(key) + ' 일정 추가'}
                 title="일정 추가"
                 onClick={e => { e.stopPropagation(); openNew(key) }}
-              >+</button>
+              >+</button>}
               <div className="schedule-day-events">
                 {dateItems.map(item => <button
                   type="button"
                   className={'schedule-cell-event admin-schedule-event ' + (item.is_visible ? '' : 'is-hidden')}
                   key={item.id}
                   style={{ '--event': item.category?.color || '#A79BD9' } as CSSProperties}
-                  onClick={e => { e.stopPropagation(); openEdit(item) }}
+                  onClick={e => { e.stopPropagation(); if (selectingDates) toggleDate(key); else openEdit(item) }}
                   onDoubleClick={e => e.stopPropagation()}
                   title={item.title + ' · 클릭해서 수정'}
                 >
@@ -215,11 +294,18 @@ export default function AdminSchedulePage() {
       onClose={() => { if (!busy) setEditorOpen(false) }}
       title={editingId ? '일정 수정' : '일정 추가'}
     >
+      {error && <Notice error>{error}</Notice>}
       <form className="admin-form admin-schedule-editor" onSubmit={submit}>
         <FormField label="일정 이름"><input required autoFocus value={form.title || ''} onChange={e => setForm(value => ({ ...value, title: e.target.value }))}/></FormField>
-        <FormField label="날짜"><input required type="date" value={form.schedule_date || ''} onChange={e => setForm(value => ({ ...value, schedule_date: e.target.value }))}/></FormField>
-        <FormField label="시작 시간"><input type="time" value={form.start_time || ''} onChange={e => setForm(value => ({ ...value, start_time: e.target.value }))}/></FormField>
-        <FormField label="종료 시간"><input type="time" value={form.end_time || ''} onChange={e => setForm(value => ({ ...value, end_time: e.target.value }))}/></FormField>
+        {!editingId && bulkDates.length > 0 ? <div className="form-field">
+          <span>선택한 날짜 ({bulkDates.length}일)</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, maxHeight: 112, overflowY: 'auto' }}>
+            {bulkDates.map(date => <span key={date} style={{ border: '1px solid #D9D1F0', borderRadius: 8, padding: '4px 8px', fontSize: 12 }}>{formatDate(date)}</span>)}
+          </div>
+          <small>선택한 날짜마다 같은 일정이 등록됩니다.</small>
+        </div> : <FormField label="날짜"><input required type="date" value={form.schedule_date || ''} onChange={e => setForm(value => ({ ...value, schedule_date: e.target.value }))}/></FormField>}
+        <TimeInput label="시작 시간" value={startTime} onChange={setStartTime} disabled={busy}/>
+        <TimeInput label="종료 시간" value={endTime} onChange={setEndTime} disabled={busy}/>
         <FormField label="카테고리">
           <select value={form.category_id || ''} onChange={e => setForm(value => ({ ...value, category_id: e.target.value }))}>
             <option value="">기타 / 미지정</option>
@@ -240,7 +326,7 @@ export default function AdminSchedulePage() {
           {editingId && <button className="admin-secondary danger" type="button" disabled={busy} onClick={() => void remove(editingId)}>삭제</button>}
           <span />
           <button className="admin-secondary" type="button" disabled={busy} onClick={() => setEditorOpen(false)}>취소</button>
-          <button className="admin-primary" disabled={busy}>{busy ? '저장 중...' : '저장'}</button>
+          <button className="admin-primary" disabled={busy}>{busy ? '저장 중...' : !editingId && bulkDates.length > 1 ? bulkDates.length + '일 일괄 저장' : '저장'}</button>
         </div>
       </form>
     </Modal>
