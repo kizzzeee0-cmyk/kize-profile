@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:26:52.484Z",
+    "updated_at": "2026-12-11T10:26:56.339Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2534,13 +2534,13 @@
       "id": "442fa530-3683-4f7f-a245-bee02472d4b6",
       "soop_name": "주인°",
       "soop_id": "jw11172001",
-      "profile_image_url": "https://stimg.sooplive.com/LOGO/jw/jw11172001/m/jw11172001.webp",
+      "profile_image_url": "/api/media?path=public%2Fsite-media%2Fupbo%2F442fa530-3683-4f7f-a245-bee02472d4b6-1796984814592.png",
       "note": "",
       "sort_order": 19,
       "is_visible": true,
       "admin_note_encrypted": "",
       "created_at": "2026-12-11T10:26:52.484Z",
-      "updated_at": "2026-12-11T10:26:52.484Z"
+      "updated_at": "2026-12-11T10:26:56.339Z"
     }
   ],
   "upbo_results": [
