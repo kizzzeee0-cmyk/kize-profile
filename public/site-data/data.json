@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T08:16:35.245Z",
+    "updated_at": "2026-12-11T08:16:59.005Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T08:16:35.245Z"
+    "upbo_updated_at": "2026-12-11T08:16:59.005Z"
   },
   "site_settings": [
     {
@@ -2598,6 +2598,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T08:16:35.245Z",
       "updated_at": "2026-12-11T08:16:35.245Z"
+    },
+    {
+      "id": "879a2a77-19a3-447a-adaf-0cc7f442cb29",
+      "name": "움짤방셀",
+      "note": "",
+      "sort_order": 15,
+      "is_visible": true,
+      "created_at": "2026-12-11T08:16:59.005Z",
+      "updated_at": "2026-12-11T08:16:59.005Z"
     }
   ],
   "upbo_completions": [
