@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T04:25:52.977Z",
+    "updated_at": "2026-12-11T04:26:11.913Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -876,6 +876,22 @@
       "is_visible": true,
       "created_at": "2026-12-11T04:25:52.977Z",
       "updated_at": "2026-12-11T04:25:52.977Z"
+    },
+    {
+      "id": "4a480ffe-2b68-4a73-bf3d-089c70ce3a4e",
+      "title": "꾸다방 면접",
+      "schedule_date": "2026-12-09",
+      "start_time": "10:30",
+      "end_time": null,
+      "category_id": null,
+      "description": "",
+      "participants": "",
+      "related_url": null,
+      "image_url": null,
+      "note": "",
+      "is_visible": true,
+      "created_at": "2026-12-11T04:26:11.913Z",
+      "updated_at": "2026-12-11T04:26:11.913Z"
     }
   ],
   "site_texts": [
