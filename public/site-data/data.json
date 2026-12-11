@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T04:27:31.892Z",
+    "updated_at": "2026-12-11T04:29:45.523Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -924,6 +924,22 @@
       "is_visible": true,
       "created_at": "2026-12-11T04:27:22.998Z",
       "updated_at": "2026-12-11T04:27:31.892Z"
+    },
+    {
+      "id": "e333abd2-f6cd-43c3-9195-c07a529efe66",
+      "title": "복난감 24시간뱅",
+      "schedule_date": "2026-12-12",
+      "start_time": "11:00",
+      "end_time": null,
+      "category_id": "7074a5d3-93aa-4c25-b02d-24d6f9a8433d",
+      "description": "",
+      "participants": "",
+      "related_url": null,
+      "image_url": null,
+      "note": "",
+      "is_visible": true,
+      "created_at": "2026-12-11T04:29:45.523Z",
+      "updated_at": "2026-12-11T04:29:45.523Z"
     }
   ],
   "site_texts": [
