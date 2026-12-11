@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:24:02.369Z",
+    "updated_at": "2026-12-11T10:24:08.274Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:24:02.369Z"
+    "upbo_updated_at": "2026-12-11T10:24:08.274Z"
   },
   "site_settings": [
     {
@@ -2639,6 +2639,17 @@
       "sort_order": 2,
       "created_at": "2026-12-11T10:24:02.369Z",
       "updated_at": "2026-12-11T10:24:02.369Z"
+    },
+    {
+      "id": "3f0db033-2eb8-4bef-8365-d6893e3509e5",
+      "person_id": "73b1209a-9e5b-41c4-a415-4ce8a21082ad",
+      "item_id": "84e8e7bb-1202-4d5c-b981-4a15f9802889",
+      "result_label": "애교송",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 9,
+      "created_at": "2026-12-11T10:24:08.274Z",
+      "updated_at": "2026-12-11T10:24:08.274Z"
     }
   ],
   "upbo_items": [
@@ -3974,6 +3985,18 @@
         "result_id": "3c4a6583-68c6-4a2c-8239-f022b14446c6"
       },
       "created_at": "2026-12-11T10:24:02.369Z"
+    },
+    {
+      "id": "180ead57-5830-4aa2-92d0-f03e09654987",
+      "action": "manual_increment",
+      "person_id": "73b1209a-9e5b-41c4-a415-4ce8a21082ad",
+      "item_id": "84e8e7bb-1202-4d5c-b981-4a15f9802889",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "3f0db033-2eb8-4bef-8365-d6893e3509e5"
+      },
+      "created_at": "2026-12-11T10:24:08.274Z"
     }
   ],
   "weflab_mappings": [],
