@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:26:07.768Z",
+    "updated_at": "2026-12-11T10:26:22.472Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:26:07.768Z"
+    "upbo_updated_at": "2026-12-11T10:26:22.472Z"
   },
   "site_settings": [
     {
@@ -2517,6 +2517,18 @@
       "admin_note_encrypted": "",
       "created_at": "2026-12-11T10:24:34.823Z",
       "updated_at": "2026-12-11T10:24:39.094Z"
+    },
+    {
+      "id": "78a14dd8-a7f0-41a9-ab3b-d06b0f4ac294",
+      "soop_name": "쏘트",
+      "soop_id": "rudalstago",
+      "profile_image_url": "https://stimg.sooplive.com/LOGO/ru/rudalstago/m/rudalstago.webp",
+      "note": "",
+      "sort_order": 18,
+      "is_visible": true,
+      "admin_note_encrypted": "",
+      "created_at": "2026-12-11T10:26:22.472Z",
+      "updated_at": "2026-12-11T10:26:22.472Z"
     }
   ],
   "upbo_results": [
