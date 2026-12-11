@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:20:50.293Z",
+    "updated_at": "2026-12-11T10:21:05.974Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:20:50.293Z"
+    "upbo_updated_at": "2026-12-11T10:21:05.974Z"
   },
   "site_settings": [
     {
@@ -2708,6 +2708,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T10:14:27.194Z",
       "updated_at": "2026-12-11T10:14:27.194Z"
+    },
+    {
+      "id": "28a03c5b-f6a5-4a64-85ca-adc65cbc2beb",
+      "name": "프사 그려주기",
+      "note": "",
+      "sort_order": 21,
+      "is_visible": true,
+      "created_at": "2026-12-11T10:21:05.974Z",
+      "updated_at": "2026-12-11T10:21:05.974Z"
     }
   ],
   "upbo_completions": [
