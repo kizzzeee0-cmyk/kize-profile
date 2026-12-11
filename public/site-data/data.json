@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:25:58.119Z",
+    "updated_at": "2026-12-11T10:26:07.768Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:25:58.119Z"
+    "upbo_updated_at": "2026-12-11T10:26:07.768Z"
   },
   "site_settings": [
     {
@@ -2717,6 +2717,17 @@
       "sort_order": 1,
       "created_at": "2026-12-11T10:25:58.119Z",
       "updated_at": "2026-12-11T10:25:58.119Z"
+    },
+    {
+      "id": "dd332b02-6ca5-4ec8-a3ec-df45b85ae0dc",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "c632a5bd-4eba-40d3-b94a-f86e91c542f1",
+      "result_label": "얼빡단컷",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 1,
+      "created_at": "2026-12-11T10:26:07.768Z",
+      "updated_at": "2026-12-11T10:26:07.768Z"
     }
   ],
   "upbo_items": [
@@ -4124,6 +4135,18 @@
         "result_id": "7e6877bb-21f4-494f-a14e-ca14aa627fc5"
       },
       "created_at": "2026-12-11T10:25:58.119Z"
+    },
+    {
+      "id": "90434e8d-171f-473e-8c24-06a73f9f56b3",
+      "action": "manual_increment",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "c632a5bd-4eba-40d3-b94a-f86e91c542f1",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "dd332b02-6ca5-4ec8-a3ec-df45b85ae0dc"
+      },
+      "created_at": "2026-12-11T10:26:07.768Z"
     }
   ],
   "weflab_mappings": [],
