@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:21:54.430Z",
+    "updated_at": "2026-12-11T10:22:00.361Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2486,13 +2486,13 @@
       "id": "4380912f-e3ca-44ac-9f3e-51c5698b2070",
       "soop_name": "유성화*",
       "soop_id": "rlawotjd1117",
-      "profile_image_url": "https://stimg.sooplive.com/LOGO/rl/rlawotjd1117/m/rlawotjd1117.webp",
+      "profile_image_url": "/api/media?path=public%2Fsite-media%2Fupbo%2F4380912f-e3ca-44ac-9f3e-51c5698b2070-1796984516526.webp",
       "note": "",
       "sort_order": 15,
       "is_visible": true,
       "admin_note_encrypted": "",
       "created_at": "2026-12-11T10:21:54.430Z",
-      "updated_at": "2026-12-11T10:21:54.430Z"
+      "updated_at": "2026-12-11T10:22:00.361Z"
     }
   ],
   "upbo_results": [
