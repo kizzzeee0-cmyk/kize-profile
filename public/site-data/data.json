@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:29:23.009Z",
+    "updated_at": "2026-12-11T10:29:35.563Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:29:23.009Z"
+    "upbo_updated_at": "2026-12-11T10:29:35.563Z"
   },
   "site_settings": [
     {
@@ -3006,6 +3006,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T10:29:23.009Z",
       "updated_at": "2026-12-11T10:29:23.009Z"
+    },
+    {
+      "id": "f99c9c8f-f385-46a3-bff0-a88d5314760b",
+      "name": "확정 5734 (단컷 8 + 움짤 3 + 움짤프사 + 남라네컷 1 +  배너 택1 + 아이패드 손편지)",
+      "note": "",
+      "sort_order": 24,
+      "is_visible": true,
+      "created_at": "2026-12-11T10:29:35.563Z",
+      "updated_at": "2026-12-11T10:29:35.563Z"
     }
   ],
   "upbo_completions": [
