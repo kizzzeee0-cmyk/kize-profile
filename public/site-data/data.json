@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:21:05.974Z",
+    "updated_at": "2026-12-11T10:21:10.991Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:21:05.974Z"
+    "upbo_updated_at": "2026-12-11T10:21:10.991Z"
   },
   "site_settings": [
     {
@@ -2526,6 +2526,17 @@
       "sort_order": 19,
       "created_at": "2026-12-11T10:20:50.293Z",
       "updated_at": "2026-12-11T10:20:50.293Z"
+    },
+    {
+      "id": "247a9b81-e743-418f-a5e3-6a1d93ce0e3d",
+      "person_id": "a715ed76-5f07-417f-afae-9c31d1b43d2c",
+      "item_id": "28a03c5b-f6a5-4a64-85ca-adc65cbc2beb",
+      "result_label": "프사 그려주기",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 21,
+      "created_at": "2026-12-11T10:21:10.991Z",
+      "updated_at": "2026-12-11T10:21:10.991Z"
     }
   ],
   "upbo_items": [
@@ -3765,6 +3776,18 @@
         "result_id": "13c8c70b-bbb1-4572-9a25-c1c898b0b7b9"
       },
       "created_at": "2026-12-11T10:20:50.293Z"
+    },
+    {
+      "id": "271b9d5f-81b8-4257-91af-36c975651025",
+      "action": "manual_increment",
+      "person_id": "a715ed76-5f07-417f-afae-9c31d1b43d2c",
+      "item_id": "28a03c5b-f6a5-4a64-85ca-adc65cbc2beb",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "247a9b81-e743-418f-a5e3-6a1d93ce0e3d"
+      },
+      "created_at": "2026-12-11T10:21:10.991Z"
     }
   ],
   "weflab_mappings": [],
