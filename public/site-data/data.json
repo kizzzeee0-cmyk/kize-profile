@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T08:15:09.173Z",
+    "updated_at": "2026-12-11T08:15:15.400Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T08:15:09.173Z"
+    "upbo_updated_at": "2026-12-11T08:15:15.400Z"
   },
   "site_settings": [
     {
@@ -2571,15 +2571,6 @@
       "is_visible": true,
       "created_at": "2026-10-31T17:10:18.967Z",
       "updated_at": "2026-10-31T17:10:18.967Z"
-    },
-    {
-      "id": "eaec99f5-6e94-4c31-9881-ce32e8597a61",
-      "name": "빼빼로데이 체키",
-      "note": "",
-      "sort_order": 15,
-      "is_visible": true,
-      "created_at": "2026-11-10T17:46:12.463Z",
-      "updated_at": "2026-11-10T17:46:12.463Z"
     },
     {
       "id": "512747b9-6ac1-40a1-8f4a-05bdba1473ec",
