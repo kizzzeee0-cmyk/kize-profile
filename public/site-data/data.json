@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:13:26.412Z",
+    "updated_at": "2026-12-11T10:14:10.094Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:13:26.412Z"
+    "upbo_updated_at": "2026-12-11T10:14:10.094Z"
   },
   "site_settings": [
     {
@@ -2637,6 +2637,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T10:13:26.412Z",
       "updated_at": "2026-12-11T10:13:26.412Z"
+    },
+    {
+      "id": "3ef990d7-944e-4708-b622-f12e26559e63",
+      "name": "아이패드 손편지",
+      "note": "",
+      "sort_order": 18,
+      "is_visible": true,
+      "created_at": "2026-12-11T10:14:10.094Z",
+      "updated_at": "2026-12-11T10:14:10.094Z"
     }
   ],
   "upbo_completions": [
