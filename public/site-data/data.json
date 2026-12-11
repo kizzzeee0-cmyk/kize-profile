@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T08:14:39.561Z",
+    "updated_at": "2026-12-11T08:14:43.273Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2462,13 +2462,13 @@
       "id": "5dcc1e97-9a2b-4709-b9aa-5d9775fe1aaa",
       "soop_name": "두기저격러_",
       "soop_id": "smsc795",
-      "profile_image_url": "https://stimg.sooplive.com/LOGO/sm/smsc795/m/smsc795.webp",
+      "profile_image_url": "/api/media?path=public%2Fsite-media%2Fupbo%2F5dcc1e97-9a2b-4709-b9aa-5d9775fe1aaa-1796976881650.webp",
       "note": "",
       "sort_order": 13,
       "is_visible": true,
       "admin_note_encrypted": "",
       "created_at": "2026-12-11T08:14:39.561Z",
-      "updated_at": "2026-12-11T08:14:39.561Z"
+      "updated_at": "2026-12-11T08:14:43.273Z"
     }
   ],
   "upbo_results": [],
