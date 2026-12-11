@@ -90,6 +90,19 @@ export async function fetchSchedules(startDate: string, endDate: string, include
     .sort((a, b) => `${a.schedule_date}${a.start_time || ''}`.localeCompare(`${b.schedule_date}${b.start_time || ''}`))
 }
 
+// A single consistent snapshot for the upbo admin screen instead of six full-store requests.
+export async function fetchAdminUpboSnapshot() {
+  const store = await loadStore(true)
+  return {
+    people: sortRows(store.upbo_people ?? []) as UpboPerson[],
+    items: sortRows(store.upbo_items ?? []),
+    results: sortRows(store.upbo_results ?? []) as UpboResult[],
+    completions: store.upbo_completions ?? [],
+    audit: store.upbo_audit_log ?? [],
+    updatedAt: store.meta?.upbo_updated_at ? String(store.meta.upbo_updated_at) : null,
+  }
+}
+
 export async function fetchAdminTable<T>(table: string, orderBy = 'sort_order'): Promise<T[]> {
   const store = await loadStore(true)
   return sortRows((store[table] ?? []) as Record<string, any>[], orderBy) as T[]
