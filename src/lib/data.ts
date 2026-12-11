@@ -14,6 +14,7 @@ import type {
   SiteText,
   WardrobeItem,
   UpboPerson,
+  UpboItem,
   UpboResult,
   SignatureItem,
 } from '../types'
@@ -95,7 +96,7 @@ export async function fetchAdminUpboSnapshot() {
   const store = await loadStore(true)
   return {
     people: sortRows(store.upbo_people ?? []) as UpboPerson[],
-    items: sortRows(store.upbo_items ?? []),
+    items: sortRows((store.upbo_items ?? []) as UpboItem[]),
     results: sortRows(store.upbo_results ?? []) as UpboResult[],
     completions: store.upbo_completions ?? [],
     audit: store.upbo_audit_log ?? [],
