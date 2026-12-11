@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:13:07.190Z",
+    "updated_at": "2026-12-11T10:13:16.460Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:13:07.190Z"
+    "upbo_updated_at": "2026-12-11T10:13:16.460Z"
   },
   "site_settings": [
     {
@@ -2619,6 +2619,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T08:16:59.005Z",
       "updated_at": "2026-12-11T10:13:07.190Z"
+    },
+    {
+      "id": "bee6e76a-03df-4e65-aeaf-b27fe10d8b1b",
+      "name": "B 의상 움짤방셀",
+      "note": "",
+      "sort_order": 16,
+      "is_visible": true,
+      "created_at": "2026-12-11T10:13:16.460Z",
+      "updated_at": "2026-12-11T10:13:16.460Z"
     }
   ],
   "upbo_completions": [
