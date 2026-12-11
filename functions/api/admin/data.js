@@ -47,7 +47,8 @@ export async function onRequestPost({ request, env }) {
     const body = await request.json().catch(() => ({}))
     const action = String(body.action || '')
     const table = String(body.table || '')
-    const data = await readStore(env)
+    // Atomic upbo operations read the current store themselves; skip the redundant initial read.
+    const data = UPBO_TABLES.has(table) && ['save', 'delete', 'reorder'].includes(action) ? null : await readStore(env)
 
     if (action === 'save') {
       const values = { ...(body.values || {}) }
