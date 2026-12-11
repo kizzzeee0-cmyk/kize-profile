@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { AdminPanel, FormField, Notice } from '../../components/AdminCommon'
 import { AdminSortableList } from '../../components/AdminSortableList'
 import { AppIcon } from '../../components/AppIcon'
-import { deleteRow, fetchAdminTable, fetchUpboUpdatedAt, reorderRows, saveRow } from '../../lib/data'
+import { deleteRow, fetchAdminUpboSnapshot, reorderRows, saveRow } from '../../lib/data'
 import { primarySoopProfileUrl } from '../../lib/soop'
 import type { UpboItem, UpboPerson, UpboResult } from '../../types'
 
@@ -89,6 +89,25 @@ type SoopUserCandidate = {
   soop_name: string
   profile_image_url: string
   exact_name?: boolean
+}
+
+type QuantityChange = { person_id: string; item_id: string; delta: 1 | -1; name: string; sort_order: number; localId: string }
+
+function previewQuantities(base: UpboResult[], changes: QuantityChange[]) {
+  const rows = [...base]
+  for (const change of changes) {
+    const index = rows.findIndex(row => row.person_id === change.person_id && (String(row.item_id || '') === change.item_id || (!row.item_id && row.result_label === change.name)))
+    const current = index >= 0 ? rows[index] : undefined
+    const quantity = Math.max(0, Number(current?.quantity || 0) + change.delta)
+    if (quantity === 0) {
+      if (index >= 0) rows.splice(index, 1)
+    } else if (current) {
+      rows[index] = { ...current, item_id: change.item_id, result_label: change.name, quantity }
+    } else {
+      rows.push({ id: change.localId, person_id: change.person_id, item_id: change.item_id, result_label: change.name, quantity, note: '', sort_order: change.sort_order })
+    }
+  }
+  return rows
 }
 
 const emptyPerson = { soop_name: '', soop_id: '', profile_image_url: '', note: '', admin_note: '', sort_order: 0, is_visible: true }
@@ -234,7 +253,15 @@ export default function AdminUpboPage() {
   const [tab, setTab] = useState<'manage' | 'weflab' | 'history'>('manage')
   const [people, setPeople] = useState<UpboPerson[]>([])
   const [items, setItems] = useState<UpboItem[]>([])
-  const [results, setResults] = useState<UpboResult[]>([])
+  const [confirmedResults, setResults] = useState<UpboResult[]>([])
+  const [pendingChanges, setPendingChanges] = useState<QuantityChange[]>([])
+  const queue = useRef<QuantityChange[]>([])
+  const savingQuantities = useRef(false)
+  const quantityTimer = useRef<number | null>(null)
+  const quantityRevision = useRef(0)
+  const [recoveringQuantities, setRecoveringQuantities] = useState(false)
+  const adjusting = pendingChanges.length > 0 || recoveringQuantities
+  const results = useMemo(() => previewQuantities(confirmedResults, pendingChanges), [confirmedResults, pendingChanges])
   const [completions, setCompletions] = useState<UpboCompletion[]>([])
   const [audit, setAudit] = useState<UpboAudit[]>([])
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null)
@@ -267,18 +294,14 @@ export default function AdminUpboPage() {
 
   async function load() {
     try {
-      const [p, i, r, c, a, updatedAt] = await Promise.all([
-        fetchAdminTable<UpboPerson>('upbo_people', 'sort_order'),
-        fetchAdminTable<UpboItem>('upbo_items', 'sort_order'),
-        fetchAdminTable<UpboResult>('upbo_results', 'sort_order'),
-        fetchAdminTable<UpboCompletion>('upbo_completions', ''),
-        fetchAdminTable<UpboAudit>('upbo_audit_log', ''),
-        fetchUpboUpdatedAt(true),
-      ])
-      setPeople(p); setItems(i); setResults(r)
-      setCompletions([...c].sort((x, y) => String(y.completed_at || '').localeCompare(String(x.completed_at || ''))))
-      setAudit([...a].sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))))
-      setLastUpdatedAt(updatedAt)
+      const revision = quantityRevision.current
+      const snapshot = await fetchAdminUpboSnapshot()
+      if (revision !== quantityRevision.current || queue.current.length) return
+      const p = snapshot.people
+      setPeople(p); setItems(snapshot.items as UpboItem[]); setResults(snapshot.results)
+      setCompletions([...(snapshot.completions as UpboCompletion[])].sort((x, y) => String(y.completed_at || '').localeCompare(String(x.completed_at || ''))))
+      setAudit([...(snapshot.audit as UpboAudit[])].sort((x, y) => String(y.created_at || '').localeCompare(String(x.created_at || ''))))
+      setLastUpdatedAt(snapshot.updatedAt)
       setSelectedPersonId(current => current && p.some(person => person.id === current) ? current : (p[0]?.id || ''))
       setError(null)
     } catch (e) {
@@ -299,6 +322,17 @@ export default function AdminUpboPage() {
   }
 
   useEffect(() => { void load(); void loadWeflab() }, [])
+
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (queue.current.length || savingQuantities.current) {
+        event.preventDefault()
+        event.returnValue = ''
+      }
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [])
 
   useEffect(() => {
     const timer = window.setInterval(() => { if (tab === 'weflab') void loadWeflab() }, 15000)
@@ -406,7 +440,7 @@ export default function AdminUpboPage() {
   }
 
   async function savePerson(e: FormEvent) {
-    e.preventDefault(); setBusy(true); setError(null); setMessage(null)
+    e.preventDefault(); if (adjusting || busyItemId) return; setBusy(true); setError(null); setMessage(null)
     try {
       const soopId = cleanSoopId(String(personForm.soop_id || ''))
       const saved = await saveRow('upbo_people', {
@@ -424,7 +458,7 @@ export default function AdminUpboPage() {
   }
 
   async function saveItem(e: FormEvent) {
-    e.preventDefault(); setBusy(true); setError(null); setMessage(null)
+    e.preventDefault(); if (adjusting || busyItemId) return; setBusy(true); setError(null); setMessage(null)
     try {
       await saveRow('upbo_items', { ...itemForm, name: String(itemForm.name || '').trim(), note: '', sort_order: itemId ? itemForm.sort_order : items.length + 1 }, itemId)
       setItemForm(emptyItem); setItemId(undefined); setMessage('업보 항목을 저장했습니다.'); await load(); await loadWeflab()
@@ -433,6 +467,7 @@ export default function AdminUpboPage() {
   }
 
   async function remove(table: 'upbo_people' | 'upbo_items', id: string) {
+    if (adjusting || busy || busyItemId) return
     if (!window.confirm(table === 'upbo_people' ? '이 시청자를 삭제하면 연결된 미처리 업보도 함께 삭제됩니다. 삭제하시겠습니까?' : '이 항목을 삭제하면 연결된 미처리 업보도 함께 삭제됩니다. 삭제하시겠습니까?')) return
     setBusy(true)
     try { await deleteRow(table, id); await load(); setMessage(table === 'upbo_people' ? '시청자를 삭제했습니다.' : '업보 항목을 삭제했습니다.') }
@@ -441,12 +476,14 @@ export default function AdminUpboPage() {
   }
 
   async function reorderPeople(next: UpboPerson[]) {
+    if (adjusting || busyItemId) return
     setBusy(true)
     try { await reorderRows('upbo_people', next.map(row => row.id)); await load() }
     finally { setBusy(false) }
   }
 
   async function reorderItems(next: UpboItem[]) {
+    if (adjusting || busyItemId) return
     setBusy(true)
     try { await reorderRows('upbo_items', next.map(row => row.id)); await load() }
     finally { setBusy(false) }
@@ -456,18 +493,55 @@ export default function AdminUpboPage() {
     return results.find(result => result.person_id === selectedPersonId && (String(result.item_id || '') === item.id || (!result.item_id && result.result_label === item.name)))
   }
 
-  async function changeQuantity(item: UpboItem, delta: number) {
-    if (!selectedPersonId || busyItemId) return
-    const existing = findResult(item)
-    const next = Math.max(0, Number(existing?.quantity || 0) + delta)
-    if (!existing && next === 0) return
-    setBusyItemId(item.id)
+  function scheduleQuantitySave() {
+    if (savingQuantities.current || quantityTimer.current !== null) return
+    quantityTimer.current = window.setTimeout(() => {
+      quantityTimer.current = null
+      void flushQuantities()
+    }, 180)
+  }
+
+  async function flushQuantities() {
+    if (savingQuantities.current || !queue.current.length) return
+    savingQuantities.current = true
+    const batch = queue.current.slice(0, 200)
     try {
-      if (existing && next === 0) await deleteRow('upbo_results', existing.id)
-      else await saveRow('upbo_results', { person_id: selectedPersonId, item_id: item.id, result_label: item.name, quantity: next, note: existing?.note || '', sort_order: item.sort_order }, existing?.id)
+      const payload = await postJson<{ results: UpboResult[]; audit: UpboAudit[]; updatedAt: string | null }>('/api/admin/upbo-actions', {
+        action: 'adjust_quantities',
+        changes: batch.map(({ person_id, item_id, delta }) => ({ person_id, item_id, delta })),
+      })
+      setResults(payload.results)
+      setAudit(current => [...payload.audit.slice().reverse(), ...current].slice(0, 2500))
+      setLastUpdatedAt(payload.updatedAt)
+      queue.current = queue.current.slice(batch.length)
+      setPendingChanges([...queue.current])
+      window.dispatchEvent(new Event('namra:data-changed'))
+    } catch (e) {
+      // A lost response may already have been committed. Do not retry deltas
+      // automatically: reconcile with the persisted store to avoid duplicates.
+      setRecoveringQuantities(true)
+      queue.current = []
+      setPendingChanges([])
+      quantityRevision.current += 1
       await load()
-    } catch (e) { setError(e instanceof Error ? e.message : '업보 개수 저장 실패') }
-    finally { setBusyItemId(null) }
+      setError('업보 저장을 확인하지 못했습니다. 최신 목록을 확인한 뒤 필요한 수량만 다시 조정해 주세요. (' + (e instanceof Error ? e.message : '저장 실패') + ')')
+      setRecoveringQuantities(false)
+    } finally {
+      savingQuantities.current = false
+      if (queue.current.length) scheduleQuantitySave()
+    }
+  }
+
+  function changeQuantity(item: UpboItem, delta: 1 | -1) {
+    if (!selectedPersonId || busyItemId || busy || undo || recoveringQuantities) return
+    const current = findResult(item)
+    if (delta < 0 && Number(current?.quantity || 0) <= 0) return
+    setError(null)
+    setMessage(null)
+    quantityRevision.current += 1
+    queue.current = [...queue.current, { person_id: selectedPersonId, item_id: item.id, delta, name: item.name, sort_order: item.sort_order, localId: 'pending-' + crypto.randomUUID() }]
+    setPendingChanges([...queue.current])
+    scheduleQuantitySave()
   }
 
   function openNote(person: UpboPerson) {
@@ -476,7 +550,7 @@ export default function AdminUpboPage() {
   }
 
   async function saveNote(note = noteDraft) {
-    if (!notePersonId) return
+    if (!notePersonId || adjusting || busyItemId) return
     setBusy(true)
     try {
       await postJson('/api/admin/upbo-actions', { action: 'save_admin_note', person_id: notePersonId, note })
@@ -486,7 +560,7 @@ export default function AdminUpboPage() {
   }
 
   async function complete(result: UpboResult, quantity: number) {
-    if (!selectedPersonId || busyItemId || busy) return
+    if (!selectedPersonId || busyItemId || busy || adjusting || undo) return
     const targetItemId = result.item_id || items.find(item => item.name === result.result_label)?.id
     if (!targetItemId) { setError('연결된 업보 항목을 찾지 못했습니다.'); return }
     const fullCompletion = quantity >= Number(result.quantity || 0)
@@ -507,7 +581,7 @@ export default function AdminUpboPage() {
   }
 
   async function completeAll() {
-    if (!selectedPerson || !selectedResults.length || busyItemId || busy || undo) return
+    if (!selectedPerson || !selectedResults.length || busyItemId || busy || undo || adjusting) return
     const name = selectedPerson.soop_name
     if (!window.confirm(name + '님의 미처리 업보 ' + selectedTotal + '개를 모두 완료 처리할까요?')) return
     setBusyItemId('__complete_all__')
@@ -528,7 +602,7 @@ export default function AdminUpboPage() {
   }
 
   async function undoCompletion(completion: UpboCompletion) {
-    if (busyItemId || busy) return
+    if (busyItemId || busy || adjusting) return
     setBusy(true)
     try {
       await postJson('/api/admin/upbo-actions', { action: 'undo_completion', completion_id: completion.id })
@@ -561,6 +635,7 @@ export default function AdminUpboPage() {
     </div>
 
     {message && <Notice>{message}</Notice>}{error && <Notice error>{error}</Notice>}
+    {adjusting && <div role="status" aria-live="polite" style={{ fontSize: 13, margin: '6px 0', opacity: .8 }}>{recoveringQuantities ? '저장 상태 확인 중...' : '변경된 수량 자동 저장 중...'}</div>}
 
     {undo && <div className="upbo-undo-toast"><span><strong>{undo.person_name}</strong> · {undo.item_name} × {undo.quantity} 완료 처리</span><button type="button" onClick={() => void undoCompletion(undo)}>실행 취소</button></div>}
 
@@ -622,7 +697,7 @@ export default function AdminUpboPage() {
           <button type="button" className="admin-secondary compact" onClick={() => openNote(selectedPerson)}>메모 {selectedPerson.admin_note ? '수정' : '작성'}</button>
         </div>}
 
-        {selectedPerson && <div className="upbo-pending-section"><div className="upbo-section-caption"><strong>미처리 업보</strong><span>총 {selectedTotal}개</span><button type="button" className="admin-primary compact" disabled={!selectedResults.length || Boolean(busyItemId) || busy || Boolean(undo)} onClick={() => void completeAll()}>{busyItemId === '__complete_all__' ? '처리 중...' : '모든 업보 완료'}</button></div>
+        {selectedPerson && <div className="upbo-pending-section"><div className="upbo-section-caption"><strong>미처리 업보</strong><span>총 {selectedTotal}개</span><button type="button" className="admin-primary compact" disabled={!selectedResults.length || Boolean(busyItemId) || busy || Boolean(undo) || adjusting} onClick={() => void completeAll()}>{busyItemId === '__complete_all__' ? '처리 중...' : '모든 업보 완료'}</button></div>
           {selectedResults.length ? selectedResults.map(result => {
             const quantity = Number(result.quantity || 0)
             const completionValue = Math.max(1, Math.min(quantity, completionQty[result.id] || 1))
@@ -633,19 +708,19 @@ export default function AdminUpboPage() {
               {waitingRemoval
                 ? <div className="upbo-pending-removal-state"><span>완료됨 · 5초 후 제거</span><button type="button" className="admin-secondary compact" onClick={() => undo && void undoCompletion(undo)}>실행 취소</button></div>
                 : <>
-                  <button type="button" className="admin-secondary compact" disabled={Boolean(busyItemId)} onClick={() => void complete(result, 1)}>1개 완료</button>
-                  {quantity > 1 && <button type="button" className="admin-secondary compact" disabled={Boolean(busyItemId)} onClick={() => void complete(result, quantity)}>전체 완료</button>}
-                  {quantity > 1 && <div className="upbo-partial-complete"><input type="number" min="1" max={quantity} value={completionValue} onChange={e => setCompletionQty(value => ({ ...value, [result.id]: Math.max(1, Math.min(quantity, Number(e.target.value) || 1)) }))}/><button type="button" className="admin-primary compact" disabled={Boolean(busyItemId) || busy} onClick={() => void complete(result, completionValue)}>완료</button></div>}
+                  <button type="button" className="admin-secondary compact" disabled={Boolean(busyItemId) || busy || adjusting || Boolean(undo)} onClick={() => void complete(result, 1)}>1개 완료</button>
+                  {quantity > 1 && <button type="button" className="admin-secondary compact" disabled={Boolean(busyItemId) || busy || adjusting || Boolean(undo)} onClick={() => void complete(result, quantity)}>전체 완료</button>}
+                  {quantity > 1 && <div className="upbo-partial-complete"><input type="number" min="1" max={quantity} value={completionValue} onChange={e => setCompletionQty(value => ({ ...value, [result.id]: Math.max(1, Math.min(quantity, Number(e.target.value) || 1)) }))}/><button type="button" className="admin-primary compact" disabled={Boolean(busyItemId) || busy || adjusting || Boolean(undo)} onClick={() => void complete(result, completionValue)}>완료</button></div>}
                 </>}
             </div>
           }) : <p className="admin-empty">현재 미처리 업보가 없습니다.</p>}
         </div>}
 
-        {selectedPersonId && <div className="upbo-adjustment-section"><div className="upbo-section-caption"><strong>수량 직접 조정</strong><span>버튼을 누르면 즉시 저장됩니다.</span></div><div className="upbo-counter-grid">
+        {selectedPersonId && <div className="upbo-adjustment-section"><div className="upbo-section-caption"><strong>수량 직접 조정</strong><span>누르는 즉시 수량에 반영되고 연속 클릭은 자동으로 묶어 저장됩니다.</span></div><div className="upbo-counter-grid">
           {items.filter(item => item.is_visible !== false).map(item => {
             const existing = findResult(item)
             const quantity = Math.max(0, Number(existing?.quantity || 0))
-            return <div className="upbo-counter-card" key={item.id}><div className="upbo-counter-copy"><strong>{item.name}</strong></div><div className="upbo-counter-stepper"><button type="button" disabled={quantity <= 0 || Boolean(busyItemId)} onClick={() => void changeQuantity(item, -1)}>−</button><span>{busyItemId === item.id ? '…' : quantity}</span><button type="button" disabled={Boolean(busyItemId)} onClick={() => void changeQuantity(item, 1)}>+</button></div></div>
+            return <div className="upbo-counter-card" key={item.id}><div className="upbo-counter-copy"><strong>{item.name}</strong></div><div className="upbo-counter-stepper"><button type="button" disabled={quantity <= 0 || Boolean(busyItemId) || busy || Boolean(undo) || recoveringQuantities} onClick={() => changeQuantity(item, -1)}>−</button><span>{quantity}</span><button type="button" disabled={Boolean(busyItemId) || busy || Boolean(undo) || recoveringQuantities} onClick={() => changeQuantity(item, 1)}>+</button></div></div>
           })}
         </div></div>}
       </AdminPanel>
@@ -692,9 +767,9 @@ export default function AdminUpboPage() {
         </div>
 
         <div className="upbo-admin-people-compact">
-          <AdminSortableList rows={people} disabled={busy} onReorder={reorderPeople}
+          <AdminSortableList rows={people} disabled={busy || adjusting || Boolean(busyItemId)} onReorder={reorderPeople}
             renderMain={row => <div className="upbo-admin-person-copy"><strong className="upbo-admin-person-name">{row.soop_name}</strong><small>@{row.soop_id}</small>{row.admin_note && <em>메모 있음</em>}</div>}
-            renderActions={row => <><button type="button" title="메모" onClick={() => openNote(row)}><span>메모</span></button><button type="button" title="수정" onClick={() => { setPersonId(row.id); setPersonForm({ ...row }) }}><AppIcon name="edit" /><span>수정</span></button><button className="danger" type="button" title="삭제" onClick={() => void remove('upbo_people', row.id)}><AppIcon name="trash" /><span>삭제</span></button></>}
+            renderActions={row => <><button type="button" title="메모" onClick={() => openNote(row)}><span>메모</span></button><button type="button" title="수정" onClick={() => { setPersonId(row.id); setPersonForm({ ...row }) }}><AppIcon name="edit" /><span>수정</span></button><button className="danger" type="button" disabled={busy || adjusting || Boolean(busyItemId)} title="삭제" onClick={() => void remove('upbo_people', row.id)}><AppIcon name="trash" /><span>삭제</span></button></>}
           />
         </div>
 
@@ -707,7 +782,7 @@ export default function AdminUpboPage() {
             <FormField label="SOOP 아이디"><input required value={personForm.soop_id || ''} onChange={e => setPersonForm(value => ({ ...value, soop_id: cleanSoopId(e.target.value) }))}/></FormField>
             <FormField label="공개 메모 (선택)"><textarea value={personForm.note || ''} onChange={e => setPersonForm(value => ({ ...value, note: e.target.value }))}/></FormField>
             <FormField label="공개"><input type="checkbox" checked={Boolean(personForm.is_visible)} onChange={e => setPersonForm(value => ({ ...value, is_visible: e.target.checked }))}/></FormField>
-            <div className="form-actions"><button className="admin-primary" disabled={busy}>{personId ? '수정 저장' : '선택 계정 추가'}</button>{personId && <button className="admin-secondary" type="button" onClick={() => { setPersonId(undefined); setPersonForm(emptyPerson) }}>취소</button>}</div>
+            <div className="form-actions"><button className="admin-primary" disabled={busy || adjusting || Boolean(busyItemId)}>{personId ? '수정 저장' : '선택 계정 추가'}</button>{personId && <button className="admin-secondary" type="button" onClick={() => { setPersonId(undefined); setPersonForm(emptyPerson) }}>취소</button>}</div>
           </form>
         </div>
       </AdminPanel>
@@ -719,17 +794,17 @@ export default function AdminUpboPage() {
               <input required value={itemForm.name || ''} placeholder="업보 항목 이름" onChange={e => setItemForm(value => ({ ...value, name: e.target.value }))}/>
             </FormField>
             <label className="upbo-item-visible-toggle"><input type="checkbox" checked={Boolean(itemForm.is_visible)} onChange={e => setItemForm(value => ({ ...value, is_visible: e.target.checked }))}/><span>사용</span></label>
-            <button className="admin-primary compact" disabled={busy}>{itemId ? '수정 저장' : '추가'}</button>
+            <button className="admin-primary compact" disabled={busy || adjusting || Boolean(busyItemId)}>{itemId ? '수정 저장' : '추가'}</button>
             {itemId && <button className="admin-secondary compact" type="button" onClick={() => { setItemId(undefined); setItemForm(emptyItem) }}>취소</button>}
           </form>
         </div>
 
         <div className="upbo-item-compact-list">
-          <AdminSortableList rows={items} disabled={busy} onReorder={reorderItems} emptyText="등록된 업보 항목이 없습니다."
+          <AdminSortableList rows={items} disabled={busy || adjusting || Boolean(busyItemId)} onReorder={reorderItems} emptyText="등록된 업보 항목이 없습니다."
             renderMain={row => <div className="upbo-item-chip-name"><strong>{row.name}</strong></div>}
             renderActions={row => <>
               <button type="button" title="수정" aria-label={row.name + ' 수정'} onClick={() => { setItemId(row.id); setItemForm({ ...row }) }}><AppIcon name="edit" /></button>
-              <button className="danger" type="button" title="삭제" aria-label={row.name + ' 삭제'} onClick={() => void remove('upbo_items', row.id)}><AppIcon name="trash" /></button>
+              <button className="danger" type="button" disabled={busy || adjusting || Boolean(busyItemId)} title="삭제" aria-label={row.name + ' 삭제'} onClick={() => void remove('upbo_items', row.id)}><AppIcon name="trash" /></button>
             </>}
           />
         </div>
