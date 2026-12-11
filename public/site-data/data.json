@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-07T09:35:01.627Z",
+    "updated_at": "2026-12-11T03:59:06.506Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -844,6 +844,22 @@
       "is_visible": true,
       "created_at": "2026-11-28T09:47:52.969Z",
       "updated_at": "2026-11-28T09:48:04.381Z"
+    },
+    {
+      "id": "b44d8c37-8cc9-45aa-94d8-3ec4529026ee",
+      "title": "마크 하코런 2일차",
+      "schedule_date": "2026-12-08",
+      "start_time": null,
+      "end_time": null,
+      "category_id": null,
+      "description": "",
+      "participants": "",
+      "related_url": null,
+      "image_url": null,
+      "note": "",
+      "is_visible": true,
+      "created_at": "2026-12-11T03:59:06.506Z",
+      "updated_at": "2026-12-11T03:59:06.506Z"
     }
   ],
   "site_texts": [
