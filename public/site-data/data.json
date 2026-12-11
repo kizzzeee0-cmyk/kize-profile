@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:13:16.460Z",
+    "updated_at": "2026-12-11T10:13:26.412Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:13:16.460Z"
+    "upbo_updated_at": "2026-12-11T10:13:26.412Z"
   },
   "site_settings": [
     {
@@ -2628,6 +2628,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T10:13:16.460Z",
       "updated_at": "2026-12-11T10:13:16.460Z"
+    },
+    {
+      "id": "7ccad504-5b5f-48e2-9c0e-aeb57c23b555",
+      "name": "C 의상 움짤방셀",
+      "note": "",
+      "sort_order": 17,
+      "is_visible": true,
+      "created_at": "2026-12-11T10:13:26.412Z",
+      "updated_at": "2026-12-11T10:13:26.412Z"
     }
   ],
   "upbo_completions": [
