@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:14:19.777Z",
+    "updated_at": "2026-12-11T10:14:27.194Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:14:19.777Z"
+    "upbo_updated_at": "2026-12-11T10:14:27.194Z"
   },
   "site_settings": [
     {
@@ -2655,6 +2655,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T10:14:19.777Z",
       "updated_at": "2026-12-11T10:14:19.777Z"
+    },
+    {
+      "id": "2a3d614e-d62a-406e-967b-e4d65cf8c3ff",
+      "name": "공겜 1시간",
+      "note": "",
+      "sort_order": 20,
+      "is_visible": true,
+      "created_at": "2026-12-11T10:14:27.194Z",
+      "updated_at": "2026-12-11T10:14:27.194Z"
     }
   ],
   "upbo_completions": [
