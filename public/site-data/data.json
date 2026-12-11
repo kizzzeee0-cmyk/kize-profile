@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T04:26:11.913Z",
+    "updated_at": "2026-12-11T04:26:26.476Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -863,9 +863,9 @@
     },
     {
       "id": "f8345366-9194-4a6e-8b2b-c7123307e6ac",
-      "title": "마크 하코런 3일차 / 꾸다방 면접",
+      "title": "마크 하코런 3일차",
       "schedule_date": "2026-12-09",
-      "start_time": null,
+      "start_time": "19:00",
       "end_time": null,
       "category_id": "1ed974c6-baa4-49cc-9f62-d89c5482a608",
       "description": "",
@@ -875,7 +875,7 @@
       "note": "",
       "is_visible": true,
       "created_at": "2026-12-11T04:25:52.977Z",
-      "updated_at": "2026-12-11T04:25:52.977Z"
+      "updated_at": "2026-12-11T04:26:26.476Z"
     },
     {
       "id": "4a480ffe-2b68-4a73-bf3d-089c70ce3a4e",
