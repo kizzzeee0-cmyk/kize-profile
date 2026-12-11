@@ -1,7 +1,7 @@
 import { requireAdmin } from '../../_lib/auth.js'
 import { json, errorJson } from '../../_lib/http.js'
-import { mutateStoreAtomic } from '../../_lib/store.js'
-import { completeAllUpbo, completeUpbo, ensureUpboOperationalData, markUpboUpdated, undoCompletion } from '../../_lib/upbo.js'
+import { mutateStoreAtomic, saveRowInStore, deleteRowInStore } from '../../_lib/store.js'
+import { appendUpboAudit, completeAllUpbo, completeUpbo, ensureUpboOperationalData, markUpboUpdated, undoCompletion } from '../../_lib/upbo.js'
 import { encryptSecret } from '../../_lib/secret.js'
 
 export async function onRequestPost({ request, env }) {
@@ -11,6 +11,45 @@ export async function onRequestPost({ request, env }) {
   try {
     const body = await request.json().catch(() => ({}))
     const action = String(body.action || '')
+
+    if (action === 'adjust_quantities') {
+      const changes = body.changes
+      if (!Array.isArray(changes) || !changes.length || changes.length > 200 || changes.some(change => !change?.person_id || !change?.item_id || ![1, -1].includes(change.delta))) {
+        return json({ error: '수량 변경 요청이 올바르지 않습니다.' }, 400)
+      }
+      const atomic = await mutateStoreAtomic(env, data => {
+        ensureUpboOperationalData(data)
+        const audit = []
+        const now = new Date().toISOString()
+        for (const change of changes) {
+          const person = data.upbo_people.find(row => String(row.id) === String(change.person_id))
+          const item = data.upbo_items.find(row => String(row.id) === String(change.item_id))
+          if (!person || !item) throw Object.assign(new Error('시청자 또는 업보 항목을 찾지 못했습니다.'), { status: 404 })
+          const existing = data.upbo_results.find(row => String(row.person_id) === String(person.id) && (String(row.item_id || '') === String(item.id) || (!row.item_id && row.result_label === item.name)))
+          const before = Math.max(0, Number(existing?.quantity || 0))
+          const quantity = Math.max(0, before + change.delta)
+          if (quantity === before) continue
+          let resultId = existing?.id
+          if (quantity === 0 && existing) {
+            deleteRowInStore(data, 'upbo_results', existing.id)
+          } else {
+            const row = saveRowInStore(data, 'upbo_results', {
+              person_id: person.id, item_id: item.id, result_label: item.name,
+              quantity, note: existing?.note || '', sort_order: item.sort_order,
+            }, existing?.id)
+            resultId = row.id
+          }
+          audit.push(appendUpboAudit(data, {
+            action: quantity === 0 ? 'manual_delete' : change.delta > 0 ? 'manual_increment' : 'manual_decrement',
+            person_id: person.id, item_id: item.id, quantity: quantity - before,
+            source: 'admin', detail: { result_id: resultId }, created_at: now,
+          }))
+        }
+        if (audit.length) markUpboUpdated(data, now)
+        return { results: data.upbo_results, audit, updatedAt: data.meta?.upbo_updated_at || null }
+      }, '[CF-Pages-Skip] Batch adjust upbo quantities')
+      return json({ ok: true, ...atomic.result })
+    }
 
     if (action === 'complete') {
       const atomic = await mutateStoreAtomic(env, async data => {
