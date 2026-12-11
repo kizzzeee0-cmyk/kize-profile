@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:24:34.823Z",
+    "updated_at": "2026-12-11T10:24:39.094Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2510,13 +2510,13 @@
       "id": "86bb86ca-112a-4506-a9b5-6525f008ba4a",
       "soop_name": "다리짱",
       "soop_id": "poptv12",
-      "profile_image_url": "https://stimg.sooplive.com/LOGO/po/poptv12/m/poptv12.webp",
+      "profile_image_url": "/api/media?path=public%2Fsite-media%2Fupbo%2F86bb86ca-112a-4506-a9b5-6525f008ba4a-1796984677265.webp",
       "note": "",
       "sort_order": 17,
       "is_visible": true,
       "admin_note_encrypted": "",
       "created_at": "2026-12-11T10:24:34.823Z",
-      "updated_at": "2026-12-11T10:24:34.823Z"
+      "updated_at": "2026-12-11T10:24:39.094Z"
     }
   ],
   "upbo_results": [
