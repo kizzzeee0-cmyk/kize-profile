@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:29:06.208Z",
+    "updated_at": "2026-12-11T10:29:23.009Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:29:06.208Z"
+    "upbo_updated_at": "2026-12-11T10:29:23.009Z"
   },
   "site_settings": [
     {
@@ -2997,6 +2997,15 @@
       "is_visible": true,
       "created_at": "2026-12-11T10:29:06.208Z",
       "updated_at": "2026-12-11T10:29:06.208Z"
+    },
+    {
+      "id": "a75ed805-477d-40ab-9431-3b8f3bfb4286",
+      "name": "확정 2834 (단컷 4장 +움짤 2장+ 움짤프사 1개 + 남라네컷 1)",
+      "note": "",
+      "sort_order": 23,
+      "is_visible": true,
+      "created_at": "2026-12-11T10:29:23.009Z",
+      "updated_at": "2026-12-11T10:29:23.009Z"
     }
   ],
   "upbo_completions": [
