@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-11T10:16:51.058Z",
+    "updated_at": "2026-12-11T10:20:50.293Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-11T10:16:51.058Z"
+    "upbo_updated_at": "2026-12-11T10:20:50.293Z"
   },
   "site_settings": [
     {
@@ -2515,6 +2515,17 @@
       "sort_order": 1,
       "created_at": "2026-12-11T10:16:51.058Z",
       "updated_at": "2026-12-11T10:16:51.058Z"
+    },
+    {
+      "id": "13c8c70b-bbb1-4572-9a25-c1c898b0b7b9",
+      "person_id": "5768cc5d-a8db-4769-80db-48dd9940d51e",
+      "item_id": "95f3f26b-571b-4cfe-9b5d-858fb7fa8ef9",
+      "result_label": "원하는게임 2시간",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 19,
+      "created_at": "2026-12-11T10:20:50.293Z",
+      "updated_at": "2026-12-11T10:20:50.293Z"
     }
   ],
   "upbo_items": [
@@ -3733,6 +3744,18 @@
         "result_id": "d5aea320-cf15-4b71-8a50-a4746175117e"
       },
       "created_at": "2026-12-11T10:16:51.058Z"
+    },
+    {
+      "id": "bcf3d94e-c023-4478-8d3a-76f59f38176e",
+      "action": "manual_increment",
+      "person_id": "5768cc5d-a8db-4769-80db-48dd9940d51e",
+      "item_id": "95f3f26b-571b-4cfe-9b5d-858fb7fa8ef9",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "13c8c70b-bbb1-4572-9a25-c1c898b0b7b9"
+      },
+      "created_at": "2026-12-11T10:20:50.293Z"
     }
   ],
   "weflab_mappings": [],
