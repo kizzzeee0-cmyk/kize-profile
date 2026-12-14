@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-14T07:58:11.730Z",
+    "updated_at": "2026-12-14T07:58:27.150Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-14T07:58:11.730Z"
+    "upbo_updated_at": "2026-12-14T07:58:27.150Z"
   },
   "site_settings": [
     {
@@ -2930,6 +2930,17 @@
       "sort_order": 4,
       "created_at": "2026-12-14T07:58:11.730Z",
       "updated_at": "2026-12-14T07:58:11.730Z"
+    },
+    {
+      "id": "872c32ef-6d12-42f5-84d6-f514b1c13671",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "3ef990d7-944e-4708-b622-f12e26559e63",
+      "result_label": "아이패드 손편지",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 18,
+      "created_at": "2026-12-14T07:58:27.150Z",
+      "updated_at": "2026-12-14T07:58:27.150Z"
     }
   ],
   "upbo_items": [
@@ -4595,6 +4606,18 @@
         "result_id": "db911642-1467-437a-b58f-daff3d1728e8"
       },
       "created_at": "2026-12-14T07:58:11.730Z"
+    },
+    {
+      "id": "71970b74-a731-429a-b962-263615295ef4",
+      "action": "manual_increment",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "3ef990d7-944e-4708-b622-f12e26559e63",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "872c32ef-6d12-42f5-84d6-f514b1c13671"
+      },
+      "created_at": "2026-12-14T07:58:27.150Z"
     }
   ],
   "weflab_mappings": [],
