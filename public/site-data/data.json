@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-14T07:55:55.215Z",
+    "updated_at": "2026-12-14T07:56:07.203Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-14T07:55:55.215Z"
+    "upbo_updated_at": "2026-12-14T07:56:07.203Z"
   },
   "site_settings": [
     {
@@ -3078,6 +3078,15 @@
       "is_visible": true,
       "created_at": "2026-12-14T07:55:55.215Z",
       "updated_at": "2026-12-14T07:55:55.215Z"
+    },
+    {
+      "id": "2f890d4f-4a2b-49fc-b90a-99378e7b3010",
+      "name": "크리스마스세트 B",
+      "note": "",
+      "sort_order": 27,
+      "is_visible": true,
+      "created_at": "2026-12-14T07:56:07.203Z",
+      "updated_at": "2026-12-14T07:56:07.203Z"
     }
   ],
   "upbo_completions": [
