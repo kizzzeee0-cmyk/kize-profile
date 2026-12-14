@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-14T07:59:29.046Z",
+    "updated_at": "2026-12-14T07:59:34.141Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-14T07:59:25.487Z"
+    "upbo_updated_at": "2026-12-14T07:59:34.141Z"
   },
   "site_settings": [
     {
@@ -2997,6 +2997,17 @@
       "sort_order": 7,
       "created_at": "2026-12-14T07:59:13.101Z",
       "updated_at": "2026-12-14T07:59:13.101Z"
+    },
+    {
+      "id": "6041d16c-0b15-4e5d-8112-689bafc44392",
+      "person_id": "2ed120dc-3e84-4ad6-a913-893e8aa911b1",
+      "item_id": "c3542cf4-f29b-4342-9f39-30aed04724ca",
+      "result_label": "C 의상 단컷",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 4,
+      "created_at": "2026-12-14T07:59:34.141Z",
+      "updated_at": "2026-12-14T07:59:34.141Z"
     }
   ],
   "upbo_items": [
@@ -4722,6 +4733,18 @@
         "result_id": "7859561f-2d79-4874-8ee2-7be5a14307e5"
       },
       "created_at": "2026-12-14T07:59:13.101Z"
+    },
+    {
+      "id": "4a2c5cf7-323d-47f7-acd4-a863e6e0d63e",
+      "action": "manual_increment",
+      "person_id": "2ed120dc-3e84-4ad6-a913-893e8aa911b1",
+      "item_id": "c3542cf4-f29b-4342-9f39-30aed04724ca",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "6041d16c-0b15-4e5d-8112-689bafc44392"
+      },
+      "created_at": "2026-12-14T07:59:34.141Z"
     }
   ],
   "weflab_mappings": [],
