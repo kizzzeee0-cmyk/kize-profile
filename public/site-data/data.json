@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-14T07:58:31.317Z",
+    "updated_at": "2026-12-14T07:58:34.454Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-14T07:58:31.317Z"
+    "upbo_updated_at": "2026-12-14T07:58:34.454Z"
   },
   "site_settings": [
     {
@@ -2952,6 +2952,17 @@
       "sort_order": 3,
       "created_at": "2026-12-14T07:58:31.317Z",
       "updated_at": "2026-12-14T07:58:31.317Z"
+    },
+    {
+      "id": "9bfe203d-2016-4c33-95d8-eb1ed5edb21b",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "2a3d614e-d62a-406e-967b-e4d65cf8c3ff",
+      "result_label": "공겜 1시간",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 20,
+      "created_at": "2026-12-14T07:58:34.454Z",
+      "updated_at": "2026-12-14T07:58:34.454Z"
     }
   ],
   "upbo_items": [
@@ -4641,6 +4652,18 @@
         "result_id": "7ae75944-09f5-43f0-af2b-817b5a4ed037"
       },
       "created_at": "2026-12-14T07:58:31.317Z"
+    },
+    {
+      "id": "ed166df4-a2d3-4a3c-aee9-f184800a1040",
+      "action": "manual_increment",
+      "person_id": "1c295e8b-f9ee-4213-bd10-74cff952b650",
+      "item_id": "2a3d614e-d62a-406e-967b-e4d65cf8c3ff",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "9bfe203d-2016-4c33-95d8-eb1ed5edb21b"
+      },
+      "created_at": "2026-12-14T07:58:34.454Z"
     }
   ],
   "weflab_mappings": [],
