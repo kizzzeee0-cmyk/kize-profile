@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-14T08:00:46.121Z",
+    "updated_at": "2026-12-14T08:01:01.045Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-14T08:00:46.121Z"
+    "upbo_updated_at": "2026-12-14T08:01:01.045Z"
   },
   "site_settings": [
     {
@@ -3041,6 +3041,17 @@
       "sort_order": 27,
       "created_at": "2026-12-14T08:00:46.121Z",
       "updated_at": "2026-12-14T08:00:46.121Z"
+    },
+    {
+      "id": "79358c59-16ec-46eb-99c2-a0a68085296e",
+      "person_id": "a7ccb376-74a0-4278-b01d-8321e400d575",
+      "item_id": "2f890d4f-4a2b-49fc-b90a-99378e7b3010",
+      "result_label": "크리스마스세트 B",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 27,
+      "created_at": "2026-12-14T08:01:01.045Z",
+      "updated_at": "2026-12-14T08:01:01.045Z"
     }
   ],
   "upbo_items": [
@@ -4826,6 +4837,18 @@
         "result_id": "9f82a846-2fa5-47e0-8229-fcff928ef2ac"
       },
       "created_at": "2026-12-14T08:00:46.121Z"
+    },
+    {
+      "id": "9165d87e-4106-40de-b0f3-5636718075e2",
+      "action": "manual_increment",
+      "person_id": "a7ccb376-74a0-4278-b01d-8321e400d575",
+      "item_id": "2f890d4f-4a2b-49fc-b90a-99378e7b3010",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "79358c59-16ec-46eb-99c2-a0a68085296e"
+      },
+      "created_at": "2026-12-14T08:01:01.045Z"
     }
   ],
   "weflab_mappings": [],
