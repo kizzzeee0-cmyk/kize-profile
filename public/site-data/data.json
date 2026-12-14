@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-14T07:56:52.800Z",
+    "updated_at": "2026-12-14T07:56:55.867Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-14T07:56:52.800Z"
+    "upbo_updated_at": "2026-12-14T07:56:55.867Z"
   },
   "site_settings": [
     {
@@ -2864,6 +2864,17 @@
       "sort_order": 1,
       "created_at": "2026-12-14T07:56:52.800Z",
       "updated_at": "2026-12-14T07:56:52.800Z"
+    },
+    {
+      "id": "25c24d15-97de-46ce-9bd7-9ffb1c64b148",
+      "person_id": "7a21c11d-7165-4e26-b15c-aedc6f98ac38",
+      "item_id": "35815baf-f5d0-4e93-9b29-06adf5235712",
+      "result_label": "하단배너",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 13,
+      "created_at": "2026-12-14T07:56:55.867Z",
+      "updated_at": "2026-12-14T07:56:55.867Z"
     }
   ],
   "upbo_items": [
@@ -4457,6 +4468,18 @@
         "result_id": "e8d6d786-ebc5-49e5-bb80-88d26998e596"
       },
       "created_at": "2026-12-14T07:56:52.800Z"
+    },
+    {
+      "id": "5d5e1a8c-db67-4247-89e9-b1be968778b8",
+      "action": "manual_increment",
+      "person_id": "7a21c11d-7165-4e26-b15c-aedc6f98ac38",
+      "item_id": "35815baf-f5d0-4e93-9b29-06adf5235712",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "25c24d15-97de-46ce-9bd7-9ffb1c64b148"
+      },
+      "created_at": "2026-12-14T07:56:55.867Z"
     }
   ],
   "weflab_mappings": [],
