@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-15T15:54:56.666Z",
+    "updated_at": "2026-12-15T15:55:05.336Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-15T15:54:52.268Z"
+    "upbo_updated_at": "2026-12-15T15:55:05.336Z"
   },
   "site_settings": [
     {
@@ -3109,6 +3109,17 @@
       "sort_order": 2,
       "created_at": "2026-12-15T15:54:17.421Z",
       "updated_at": "2026-12-15T15:54:17.421Z"
+    },
+    {
+      "id": "7aeaded8-73d0-4cf9-bf5b-cf129a3d2172",
+      "person_id": "bec03d15-e8db-45d6-9977-ec189da522c8",
+      "item_id": "7f320fb6-35e4-4ea4-8738-11f811d2be08",
+      "result_label": "움짤프사",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 7,
+      "created_at": "2026-12-15T15:55:05.336Z",
+      "updated_at": "2026-12-15T15:55:05.336Z"
     }
   ],
   "upbo_items": [
@@ -5038,6 +5049,18 @@
         "result_id": "2791d92f-940f-4c09-ac11-6860f374734f"
       },
       "created_at": "2026-12-15T15:54:17.421Z"
+    },
+    {
+      "id": "4595a880-65f9-433e-bed2-07ce086cc570",
+      "action": "manual_increment",
+      "person_id": "bec03d15-e8db-45d6-9977-ec189da522c8",
+      "item_id": "7f320fb6-35e4-4ea4-8738-11f811d2be08",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "7aeaded8-73d0-4cf9-bf5b-cf129a3d2172"
+      },
+      "created_at": "2026-12-15T15:55:05.336Z"
     }
   ],
   "weflab_mappings": [],
