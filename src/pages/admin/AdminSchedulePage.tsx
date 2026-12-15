@@ -98,6 +98,57 @@ export default function AdminSchedulePage() {
     return map
   }, [items])
 
+  const restCategory = useMemo(
+    () => categories.find(category => {
+      const name = String(category.name || '').trim()
+      return name === '휴방' || name === '휴뱅' || name.includes('휴방')
+    }) || null,
+    [categories],
+  )
+
+  async function ensureRestCategoryId() {
+    if (restCategory?.id) return restCategory.id
+    const row = await saveRow('schedule_categories', {
+      name: '휴방',
+      color: '#BFC3D2',
+      sort_order: categories.length + 1,
+      is_visible: true,
+    })
+    const created = row as ScheduleCategory
+    setCategories(current => [...current, created].sort((a, b) => a.sort_order - b.sort_order))
+    return created.id
+  }
+
+  async function setRestDay(enabled: boolean) {
+    setError(null)
+    if (enabled) {
+      try {
+        const categoryId = await ensureRestCategoryId()
+        setForm(value => ({
+          ...value,
+          broadcast_status: 'off',
+          title: '휴방',
+          category_id: categoryId,
+          start_time: '',
+          end_time: '',
+        }))
+        setStartTime(parseTime())
+        setEndTime(parseTime())
+      } catch (e) {
+        setError(e instanceof Error ? e.message : '휴방 카테고리를 설정하지 못했습니다.')
+      }
+      return
+    }
+
+    setForm(value => ({
+      ...value,
+      broadcast_status: 'on',
+      title: value.title === '휴방' ? '' : value.title,
+      category_id: restCategory?.id && value.category_id === restCategory.id ? '' : value.category_id,
+    }))
+    if (!startTime.hour) setStartTime(parseTime('19:00'))
+  }
+
   function toggleDate(date: string) {
     setSelectedDates(current => current.includes(date) ? current.filter(day => day !== date) : [...current, date].sort())
   }
@@ -139,12 +190,14 @@ export default function AdminSchedulePage() {
     const completed: string[] = []
     try {
       const broadcastStatus = form.broadcast_status === 'off' ? 'off' : 'on'
+      const restCategoryId = broadcastStatus === 'off' ? await ensureRestCategoryId() : null
       const payload = {
         ...form,
+        title: broadcastStatus === 'off' ? '휴방' : form.title,
         broadcast_status: broadcastStatus,
         start_time: broadcastStatus === 'off' ? null : (encodeTime(startTime, '시작 시간') || '19:00'),
         end_time: broadcastStatus === 'off' ? null : encodeTime(endTime, '종료 시간'),
-        category_id: form.category_id || null,
+        category_id: broadcastStatus === 'off' ? restCategoryId : (form.category_id || null),
         image_url: form.image_url || null,
         related_url: form.related_url || null,
       }
@@ -301,7 +354,7 @@ export default function AdminSchedulePage() {
     >
       {error && <Notice error>{error}</Notice>}
       <form className="admin-form admin-schedule-editor" onSubmit={submit}>
-        <FormField label="일정 이름"><input required autoFocus value={form.title || ''} onChange={e => setForm(value => ({ ...value, title: e.target.value }))}/></FormField>
+        <FormField label="일정 이름"><input required autoFocus disabled={busy || form.broadcast_status === 'off'} value={form.title || ''} onChange={e => setForm(value => ({ ...value, title: e.target.value }))}/></FormField>
         {!editingId && bulkDates.length > 0 ? <div className="form-field">
           <span>선택한 날짜 ({bulkDates.length}일)</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, maxHeight: 112, overflowY: 'auto' }}>
@@ -309,46 +362,25 @@ export default function AdminSchedulePage() {
           </div>
           <small>선택한 날짜마다 같은 일정이 등록됩니다.</small>
         </div> : <FormField label="날짜"><input required type="date" value={form.schedule_date || ''} onChange={e => setForm(value => ({ ...value, schedule_date: e.target.value }))}/></FormField>}
-        <div className="form-field admin-broadcast-status-field">
-          <span>방송 상태</span>
-          <div className="admin-broadcast-status-options" role="radiogroup" aria-label="방송 상태">
-            <label className={form.broadcast_status !== 'off' ? 'active' : ''}>
-              <input
-                type="radio"
-                name="broadcast-status"
-                value="on"
-                checked={form.broadcast_status !== 'off'}
-                disabled={busy}
-                onChange={() => {
-                  setForm(value => ({ ...value, broadcast_status: 'on' }))
-                  if (!startTime.hour) setStartTime(parseTime('19:00'))
-                }}
-              />
-              <span>뱅온</span>
-              <small>기본 오후 7시</small>
-            </label>
-            <label className={form.broadcast_status === 'off' ? 'active is-off' : ''}>
-              <input
-                type="radio"
-                name="broadcast-status"
-                value="off"
-                checked={form.broadcast_status === 'off'}
-                disabled={busy}
-                onChange={() => {
-                  setForm(value => ({ ...value, broadcast_status: 'off' }))
-                  setStartTime(parseTime())
-                  setEndTime(parseTime())
-                }}
-              />
-              <span>휴뱅</span>
-              <small>시간 자동 숨김</small>
-            </label>
-          </div>
+        <div className="form-field admin-rest-day-field">
+          <span>휴방 설정</span>
+          <label className={form.broadcast_status === 'off' ? 'admin-rest-day-check active' : 'admin-rest-day-check'}>
+            <input
+              type="checkbox"
+              checked={form.broadcast_status === 'off'}
+              disabled={busy}
+              onChange={e => { void setRestDay(e.target.checked) }}
+            />
+            <span>
+              <strong>휴뱅</strong>
+              <small>체크하면 제목과 카테고리가 자동으로 ‘휴방’으로 설정되고 시간은 숨겨집니다.</small>
+            </span>
+          </label>
         </div>
         <TimeInput label="시작 시간" value={startTime} onChange={setStartTime} disabled={busy || form.broadcast_status === 'off'}/>
         <TimeInput label="종료 시간" value={endTime} onChange={setEndTime} disabled={busy || form.broadcast_status === 'off'}/>
         <FormField label="카테고리">
-          <select value={form.category_id || ''} onChange={e => setForm(value => ({ ...value, category_id: e.target.value }))}>
+          <select disabled={busy || form.broadcast_status === 'off'} value={form.category_id || ''} onChange={e => setForm(value => ({ ...value, category_id: e.target.value }))}>
             <option value="">기타 / 미지정</option>
             {categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}
           </select>
