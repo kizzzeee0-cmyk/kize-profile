@@ -7,6 +7,18 @@ import { usePublicData } from '../lib/PublicDataContext'
 import { makeTextGetter } from '../lib/text'
 import type { ScheduleItem } from '../types'
 
+function isBroadcastOff(item: ScheduleItem) {
+  return item.broadcast_status === 'off'
+}
+
+function broadcastTime(item: ScheduleItem) {
+  return formatTime(item.start_time || '19:00') || '오후 7:00'
+}
+
+function broadcastLabel(item: ScheduleItem) {
+  return isBroadcastOff(item) ? '휴뱅' : `뱅온 ${broadcastTime(item)}`
+}
+
 export default function SchedulePage() {
   const { data } = usePublicData()
   const t = makeTextGetter(data.siteTexts)
@@ -56,6 +68,10 @@ export default function SchedulePage() {
 
   return <div className="diary-page schedule-diary-page" style={{ '--calendar-title-size': String(data.settings?.calendar_event_title_size ?? 14) + 'px' } as CSSProperties}>
     <div className="diary-page-heading"><div><h1>{t('schedule_title', '일정')}</h1><small>{t('schedule_label', 'SCHEDULE')}</small></div></div>
+    <div className="schedule-broadcast-guide" role="note">
+      <strong>기본 뱅온 · 오후 7:00</strong>
+      <span>휴뱅 및 방송 시간은 추후 변경될 수 있어요.</span>
+    </div>
     {error && <StatusMessage tone="error">{error}</StatusMessage>}
 
     {loading ? <LoadingBlocks /> : <section className="schedule-dashboard-grid">
@@ -77,6 +93,7 @@ export default function SchedulePage() {
               <span className="schedule-day-number">{date.getDate()}</span>
               <div className="schedule-day-events">
                 {dateItems.slice(0, 3).map(item => <button type="button" className="schedule-cell-event" key={item.id} style={{ '--event': item.category?.color || '#A79BD9' } as CSSProperties} onClick={() => setSelected(item)} title={item.title}>
+                  <small className={'schedule-broadcast-state ' + (isBroadcastOff(item) ? 'is-off' : 'is-on')}>{broadcastLabel(item)}</small>
                   <strong className="schedule-event-title">{item.title}</strong>
                 </button>)}
                 {dateItems.length > 3 && <small className="schedule-more">+{dateItems.length - 3}</small>}
@@ -90,7 +107,7 @@ export default function SchedulePage() {
         <section className="diary-card schedule-upcoming-side" id="upcoming">
           <div className="schedule-side-title"><div><h2>다가오는 일정</h2><small>UPCOMING</small></div></div>
           {upcoming.length ? <div className="schedule-upcoming-list">{upcoming.slice(0, 8).map(item => <button type="button" key={item.id} onClick={() => setSelected(item)}>
-            <time>{formatShortDate(item.schedule_date)}</time><span>{formatTime(item.start_time) || '-'}</span><strong>{item.title}</strong>
+            <time>{formatShortDate(item.schedule_date)}</time><span className={isBroadcastOff(item) ? 'is-off' : ''}>{broadcastLabel(item)}</span><strong>{item.title}</strong>
           </button>)}</div> : <EmptyState>다가오는 일정이 없습니다.</EmptyState>}
         </section>
       </aside>
@@ -98,7 +115,7 @@ export default function SchedulePage() {
 
     <Modal open={Boolean(selected)} onClose={() => setSelected(null)} title="일정 상세">
       {selected && <div className="schedule-detail diary-schedule-detail">
-        <div className="detail-date">{formatDate(selected.schedule_date)} · {formatTime(selected.start_time)}{selected.end_time ? ` ~ ${formatTime(selected.end_time)}` : ''}</div>
+        <div className="detail-date">{formatDate(selected.schedule_date)} · {isBroadcastOff(selected) ? '휴뱅' : `뱅온 ${broadcastTime(selected)}${selected.end_time ? ` ~ ${formatTime(selected.end_time)}` : ''}`}</div>
         <h2>{selected.title}</h2>
         {selected.category && <span className="category-pill" style={{ '--event': selected.category.color } as CSSProperties}>{selected.category.name}</span>}
         {selected.description && <p>{selected.description}</p>}
