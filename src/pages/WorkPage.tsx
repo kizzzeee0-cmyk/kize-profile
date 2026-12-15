@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AppIcon } from '../components/AppIcon'
 import { EmptyState, LoadingBlocks, StatusMessage } from '../components/Ui'
-import { fetchUpboPeople, fetchUpboResults, fetchUpboUpdatedAt } from '../lib/data'
+import { fetchUpboItems, fetchUpboPeople, fetchUpboResults, fetchUpboUpdatedAt } from '../lib/data'
 import { usePublicData } from '../lib/PublicDataContext'
 import { makeTextGetter } from '../lib/text'
-import type { UpboPerson, UpboResult } from '../types'
+import type { UpboItem, UpboPerson, UpboResult } from '../types'
 import { advanceSoopProfileImage, primarySoopProfileUrl } from '../lib/soop'
 
 function formatUpboUpdatedDate(value: string | null) {
@@ -19,6 +19,28 @@ function formatUpboUpdatedDate(value: string | null) {
   }).formatToParts(date)
   const pick = (type: string) => parts.find(part => part.type === type)?.value || ''
   return `${pick('year')}.${pick('month')}.${pick('day')}`
+}
+
+function getExpiryDate(result: UpboResult, item?: UpboItem) {
+  const months = Math.max(0, Number(item?.expiry_months || 0))
+  if (!months) return null
+  const base = result.updated_at || result.created_at
+  if (!base) return null
+  const date = new Date(base)
+  if (Number.isNaN(date.getTime())) return null
+  date.setMonth(date.getMonth() + months)
+  return date
+}
+
+function formatExpiryDate(date: Date | null) {
+  if (!date) return null
+  const parts = new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul',
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(date)
+  const pick = (type: string) => parts.find(part => part.type === type)?.value || ''
+  return `${pick('month')}월 ${pick('day')}일까지`
 }
 
 function Avatar({ person }: { person: UpboPerson }) {
@@ -36,16 +58,20 @@ export default function WorkPage() {
   const { data } = usePublicData()
   const t = makeTextGetter(data.siteTexts)
   const [people, setPeople] = useState<UpboPerson[]>([])
+  const [items, setItems] = useState<UpboItem[]>([])
   const [results, setResults] = useState<UpboResult[]>([])
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null)
   const [query, setQuery] = useState('')
+  const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null)
+  const [now, setNow] = useState(() => Date.now())
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    Promise.all([fetchUpboPeople(), fetchUpboResults(), fetchUpboUpdatedAt()])
-      .then(([p, r, updatedAt]) => {
+    Promise.all([fetchUpboPeople(), fetchUpboItems(), fetchUpboResults(), fetchUpboUpdatedAt()])
+      .then(([p, i, r, updatedAt]) => {
         setPeople(p)
+        setItems(i)
         setResults(r.filter(item => Number(item.quantity || 0) > 0))
         setLastUpdatedAt(updatedAt)
       })
@@ -53,6 +79,26 @@ export default function WorkPage() {
       .finally(() => setLoading(false))
   }, [])
 
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  useEffect(() => {
+    if (!selectedPersonId) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedPersonId(null)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [selectedPersonId])
+
+  const itemMap = useMemo(() => new Map(items.map(item => [item.id, item])), [items])
 
   const resultMap = useMemo(() => {
     const map = new Map<string, UpboResult[]>()
@@ -60,18 +106,31 @@ export default function WorkPage() {
     return map
   }, [results])
 
+  const activeResultsForPerson = (personId: string) => {
+    return (resultMap.get(personId) || []).filter(result => {
+      if (Number(result.quantity || 0) <= 0) return false
+      const item = result.item_id ? itemMap.get(String(result.item_id)) : items.find(row => row.name === result.result_label)
+      const expiry = getExpiryDate(result, item)
+      return !expiry || expiry.getTime() >= now
+    })
+  }
+
   const viewerRows = useMemo(() => {
     const q = query.trim().toLocaleLowerCase()
     return people
       .map(person => {
-        const personResults = (resultMap.get(person.id) || []).filter(item => Number(item.quantity || 0) > 0)
+        const personResults = activeResultsForPerson(person.id)
         const total = personResults.reduce((sum, item) => sum + Number(item.quantity || 0), 0)
         return { person, results: personResults, total }
       })
       .filter(row => row.total > 0)
       .filter(row => !q || row.person.soop_name.toLocaleLowerCase().includes(q) || row.person.soop_id.toLocaleLowerCase().includes(q))
       .sort((a, b) => b.total - a.total || a.person.sort_order - b.person.sort_order)
-  }, [people, resultMap, query])
+  }, [people, resultMap, itemMap, items, query, now])
+
+  const selectedRow = selectedPersonId
+    ? viewerRows.find(row => row.person.id === selectedPersonId) || null
+    : null
 
   const updatedLabel = formatUpboUpdatedDate(lastUpdatedAt)
 
@@ -99,20 +158,58 @@ export default function WorkPage() {
       ? <LoadingBlocks />
       : viewerRows.length
         ? <section className="upbo-reference-grid">
-          {viewerRows.map(row => <details className="upbo-reference-card" key={row.person.id}>
-            <summary>
-              <Avatar person={row.person} />
-              <strong>{row.person.soop_name}</strong>
-              <small>@{row.person.soop_id}</small>
-              <em>업보 {row.total}</em>
-            </summary>
-            <div className="upbo-reference-card-items">
-              {row.results
-                .sort((a, b) => Number(b.quantity || 0) - Number(a.quantity || 0) || a.result_label.localeCompare(b.result_label, 'ko'))
-                .map(item => <div key={item.id}><span>{item.result_label}</span><strong>× {item.quantity}</strong></div>)}
-            </div>
-          </details>)}
+          {viewerRows.map(row => <button
+            type="button"
+            className="upbo-reference-card"
+            key={row.person.id}
+            onClick={() => setSelectedPersonId(row.person.id)}
+            aria-label={`${row.person.soop_name} 업보 상세 보기`}
+          >
+            <Avatar person={row.person} />
+            <strong>{row.person.soop_name}</strong>
+            <small>@{row.person.soop_id}</small>
+            <em>업보 {row.total}</em>
+          </button>)}
         </section>
         : <EmptyState>검색 조건에 맞는 미처리 업보가 없습니다.</EmptyState>}
+
+    {selectedRow && <div
+      className="upbo-detail-modal-backdrop"
+      role="presentation"
+      onMouseDown={event => {
+        if (event.currentTarget === event.target) setSelectedPersonId(null)
+      }}
+    >
+      <section className="upbo-detail-modal" role="dialog" aria-modal="true" aria-label={selectedRow.person.soop_name + ' 업보 상세'}>
+        <header className="upbo-detail-modal-header">
+          <Avatar person={selectedRow.person} />
+          <div>
+            <strong>{selectedRow.person.soop_name}</strong>
+            <small>@{selectedRow.person.soop_id}</small>
+          </div>
+        </header>
+
+        <div className="upbo-detail-modal-items">
+          {[...selectedRow.results]
+            .sort((a, b) => Number(b.quantity || 0) - Number(a.quantity || 0) || a.result_label.localeCompare(b.result_label, 'ko'))
+            .map(result => {
+              const item = result.item_id ? itemMap.get(String(result.item_id)) : items.find(row => row.name === result.result_label)
+              const expiry = getExpiryDate(result, item)
+              const expiryLabel = formatExpiryDate(expiry)
+              return <div className="upbo-detail-modal-row" key={result.id}>
+                <div className="upbo-detail-modal-copy">
+                  <span>{result.result_label}</span>
+                  {expiryLabel && <small>{expiryLabel}</small>}
+                </div>
+                <strong>×{result.quantity}</strong>
+              </div>
+            })}
+        </div>
+
+        <footer className="upbo-detail-modal-footer">
+          <button type="button" onClick={() => setSelectedPersonId(null)}>닫기</button>
+        </footer>
+      </section>
+    </div>}
   </div>
 }
