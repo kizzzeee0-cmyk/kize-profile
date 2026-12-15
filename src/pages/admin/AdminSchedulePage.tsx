@@ -9,8 +9,9 @@ import type { ScheduleCategory, ScheduleItem } from '../../types'
 const emptySchedule = (date = toDateKey(new Date())) => ({
   title: '',
   schedule_date: date,
-  start_time: '',
+  start_time: '19:00',
   end_time: '',
+  broadcast_status: 'on',
   category_id: '',
   description: '',
   participants: '',
@@ -55,7 +56,7 @@ export default function AdminSchedulePage() {
   const [items, setItems] = useState<ScheduleItem[]>([])
   const [categories, setCategories] = useState<ScheduleCategory[]>([])
   const [form, setForm] = useState<Record<string, any>>(() => emptySchedule())
-  const [startTime, setStartTime] = useState<TimeParts>(() => parseTime())
+  const [startTime, setStartTime] = useState<TimeParts>(() => parseTime('19:00'))
   const [endTime, setEndTime] = useState<TimeParts>(() => parseTime())
   const [selectingDates, setSelectingDates] = useState(false)
   const [selectedDates, setSelectedDates] = useState<string[]>([])
@@ -104,7 +105,7 @@ export default function AdminSchedulePage() {
   function openNew(date = toDateKey(new Date()), dates: string[] = []) {
     setEditingId(undefined)
     setForm(emptySchedule(date))
-    setStartTime(parseTime())
+    setStartTime(parseTime('19:00'))
     setEndTime(parseTime())
     setBulkDates(dates)
     setError(null)
@@ -115,13 +116,15 @@ export default function AdminSchedulePage() {
   function openEdit(item: ScheduleItem) {
     setEditingId(item.id)
     setBulkDates([])
-    setStartTime(parseTime(item.start_time))
-    setEndTime(parseTime(item.end_time))
+    const status = item.broadcast_status === 'off' ? 'off' : 'on'
+    setStartTime(parseTime(status === 'off' ? null : (item.start_time || '19:00')))
+    setEndTime(parseTime(status === 'off' ? null : item.end_time))
     setMessage(null)
     setForm({
       ...item,
-      start_time: item.start_time?.slice(0, 5) || '',
-      end_time: item.end_time?.slice(0, 5) || '',
+      broadcast_status: status,
+      start_time: status === 'off' ? '' : (item.start_time?.slice(0, 5) || '19:00'),
+      end_time: status === 'off' ? '' : (item.end_time?.slice(0, 5) || ''),
     })
     setError(null)
     setEditorOpen(true)
@@ -135,10 +138,12 @@ export default function AdminSchedulePage() {
     const dates = !editingId && bulkDates.length ? bulkDates : [String(form.schedule_date || '')]
     const completed: string[] = []
     try {
+      const broadcastStatus = form.broadcast_status === 'off' ? 'off' : 'on'
       const payload = {
         ...form,
-        start_time: encodeTime(startTime, '시작 시간'),
-        end_time: encodeTime(endTime, '종료 시간'),
+        broadcast_status: broadcastStatus,
+        start_time: broadcastStatus === 'off' ? null : (encodeTime(startTime, '시작 시간') || '19:00'),
+        end_time: broadcastStatus === 'off' ? null : encodeTime(endTime, '종료 시간'),
         category_id: form.category_id || null,
         image_url: form.image_url || null,
         related_url: form.related_url || null,
@@ -278,7 +283,7 @@ export default function AdminSchedulePage() {
                   onDoubleClick={e => e.stopPropagation()}
                   title={item.title + ' · 클릭해서 수정'}
                 >
-                  {item.start_time && <small>{formatTime(item.start_time)}</small>}
+                  <small>{item.broadcast_status === 'off' ? '휴뱅' : `뱅온 ${formatTime(item.start_time || '19:00') || '오후 7:00'}`}</small>
                   <strong className="schedule-event-title">{item.title}</strong>
                   {!item.is_visible && <em>비공개</em>}
                 </button>)}
@@ -304,8 +309,44 @@ export default function AdminSchedulePage() {
           </div>
           <small>선택한 날짜마다 같은 일정이 등록됩니다.</small>
         </div> : <FormField label="날짜"><input required type="date" value={form.schedule_date || ''} onChange={e => setForm(value => ({ ...value, schedule_date: e.target.value }))}/></FormField>}
-        <TimeInput label="시작 시간" value={startTime} onChange={setStartTime} disabled={busy}/>
-        <TimeInput label="종료 시간" value={endTime} onChange={setEndTime} disabled={busy}/>
+        <div className="form-field admin-broadcast-status-field">
+          <span>방송 상태</span>
+          <div className="admin-broadcast-status-options" role="radiogroup" aria-label="방송 상태">
+            <label className={form.broadcast_status !== 'off' ? 'active' : ''}>
+              <input
+                type="radio"
+                name="broadcast-status"
+                value="on"
+                checked={form.broadcast_status !== 'off'}
+                disabled={busy}
+                onChange={() => {
+                  setForm(value => ({ ...value, broadcast_status: 'on' }))
+                  if (!startTime.hour) setStartTime(parseTime('19:00'))
+                }}
+              />
+              <span>뱅온</span>
+              <small>기본 오후 7시</small>
+            </label>
+            <label className={form.broadcast_status === 'off' ? 'active is-off' : ''}>
+              <input
+                type="radio"
+                name="broadcast-status"
+                value="off"
+                checked={form.broadcast_status === 'off'}
+                disabled={busy}
+                onChange={() => {
+                  setForm(value => ({ ...value, broadcast_status: 'off' }))
+                  setStartTime(parseTime())
+                  setEndTime(parseTime())
+                }}
+              />
+              <span>휴뱅</span>
+              <small>시간 자동 숨김</small>
+            </label>
+          </div>
+        </div>
+        <TimeInput label="시작 시간" value={startTime} onChange={setStartTime} disabled={busy || form.broadcast_status === 'off'}/>
+        <TimeInput label="종료 시간" value={endTime} onChange={setEndTime} disabled={busy || form.broadcast_status === 'off'}/>
         <FormField label="카테고리">
           <select value={form.category_id || ''} onChange={e => setForm(value => ({ ...value, category_id: e.target.value }))}>
             <option value="">기타 / 미지정</option>
