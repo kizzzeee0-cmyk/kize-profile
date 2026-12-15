@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-15T15:54:52.268Z",
+    "updated_at": "2026-12-15T15:54:56.666Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -2594,13 +2594,13 @@
       "id": "bec03d15-e8db-45d6-9977-ec189da522c8",
       "soop_name": "안경유랑",
       "soop_id": "applepie96",
-      "profile_image_url": "https://stimg.sooplive.com/LOGO/ap/applepie96/m/applepie96.webp",
+      "profile_image_url": "/api/media?path=public%2Fsite-media%2Fupbo%2Fbec03d15-e8db-45d6-9977-ec189da522c8-1797350093717.webp",
       "note": "",
       "sort_order": 24,
       "is_visible": true,
       "admin_note_encrypted": "",
       "created_at": "2026-12-15T15:54:52.268Z",
-      "updated_at": "2026-12-15T15:54:52.268Z"
+      "updated_at": "2026-12-15T15:54:56.666Z"
     }
   ],
   "upbo_results": [
