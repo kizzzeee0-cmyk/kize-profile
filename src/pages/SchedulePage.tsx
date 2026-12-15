@@ -68,10 +68,6 @@ export default function SchedulePage() {
 
   return <div className="diary-page schedule-diary-page" style={{ '--calendar-title-size': String(data.settings?.calendar_event_title_size ?? 14) + 'px' } as CSSProperties}>
     <div className="diary-page-heading"><div><h1>{t('schedule_title', '일정')}</h1><small>{t('schedule_label', 'SCHEDULE')}</small></div></div>
-    <div className="schedule-broadcast-guide" role="note">
-      <strong>기본 뱅온 · 오후 7:00</strong>
-      <span>휴뱅 및 방송 시간은 추후 변경될 수 있어요.</span>
-    </div>
     {error && <StatusMessage tone="error">{error}</StatusMessage>}
 
     {loading ? <LoadingBlocks /> : <section className="schedule-dashboard-grid">
