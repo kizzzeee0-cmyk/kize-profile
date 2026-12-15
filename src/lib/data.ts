@@ -183,6 +183,11 @@ export async function fetchUpboPeople(includeHidden = false): Promise<UpboPerson
   return [...rows].sort((a, b) => a.sort_order - b.sort_order || a.soop_name.localeCompare(b.soop_name, 'ko'))
 }
 
+export async function fetchUpboItems(): Promise<UpboItem[]> {
+  const store = await loadStore(false)
+  return sortRows(visible(store.upbo_items ?? [])) as UpboItem[]
+}
+
 export async function fetchUpboResults(): Promise<UpboResult[]> {
   const store = await loadStore(false)
   return [...((store.upbo_results ?? []) as UpboResult[])].sort((a, b) => a.sort_order - b.sort_order || String(a.created_at || '').localeCompare(String(b.created_at || '')))
