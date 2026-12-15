@@ -111,7 +111,7 @@ function previewQuantities(base: UpboResult[], changes: QuantityChange[]) {
 }
 
 const emptyPerson = { soop_name: '', soop_id: '', profile_image_url: '', note: '', admin_note: '', sort_order: 0, is_visible: true }
-const emptyItem = { name: '', note: '', sort_order: 0, is_visible: true }
+const emptyItem = { name: '', note: '', expiry_months: 0, sort_order: 0, is_visible: true }
 
 function cleanSoopId(value: string) {
   return value.replace(/[()（）]/g, '').trim()
@@ -460,7 +460,13 @@ export default function AdminUpboPage() {
   async function saveItem(e: FormEvent) {
     e.preventDefault(); if (adjusting || busyItemId) return; setBusy(true); setError(null); setMessage(null)
     try {
-      await saveRow('upbo_items', { ...itemForm, name: String(itemForm.name || '').trim(), note: '', sort_order: itemId ? itemForm.sort_order : items.length + 1 }, itemId)
+      await saveRow('upbo_items', {
+        ...itemForm,
+        name: String(itemForm.name || '').trim(),
+        note: '',
+        expiry_months: Math.max(0, Number(itemForm.expiry_months) || 0),
+        sort_order: itemId ? itemForm.sort_order : items.length + 1,
+      }, itemId)
       setItemForm(emptyItem); setItemId(undefined); setMessage('업보 항목을 저장했습니다.'); await load(); await loadWeflab()
     } catch (e) { setError(e instanceof Error ? e.message : '업보 항목 저장 실패') }
     finally { setBusy(false) }
@@ -787,12 +793,32 @@ export default function AdminUpboPage() {
         </div>
       </AdminPanel>
 
-      <AdminPanel title="업보 항목" description="항목명만 간단히 관리합니다. 길게 눌러 드래그하면 순서를 바꿀 수 있습니다.">
+      <AdminPanel title="업보 항목" description="항목별로 자동 만료 기간을 선택할 수 있습니다. 기간을 사용하지 않는 항목은 기존처럼 계속 유지됩니다. 길게 눌러 드래그하면 순서를 바꿀 수 있습니다.">
         <div className="upbo-item-inline-editor">
           <form className="upbo-item-inline-form" onSubmit={saveItem}>
             <FormField label={itemId ? '항목 이름 수정' : '새 업보 항목'}>
               <input required value={itemForm.name || ''} placeholder="업보 항목 이름" onChange={e => setItemForm(value => ({ ...value, name: e.target.value }))}/>
             </FormField>
+            <div className="upbo-item-expiry-controls">
+              <label className="upbo-item-expiry-toggle">
+                <input
+                  type="checkbox"
+                  checked={Number(itemForm.expiry_months || 0) > 0}
+                  onChange={e => setItemForm(value => ({ ...value, expiry_months: e.target.checked ? Math.max(1, Number(value.expiry_months) || 3) : 0 }))}
+                />
+                <span>자동 만료</span>
+              </label>
+              {Number(itemForm.expiry_months || 0) > 0 && <label className="upbo-item-expiry-months">
+                <input
+                  type="number"
+                  min="1"
+                  max="36"
+                  value={Math.max(1, Number(itemForm.expiry_months) || 3)}
+                  onChange={e => setItemForm(value => ({ ...value, expiry_months: Math.max(1, Math.min(36, Number(e.target.value) || 3)) }))}
+                />
+                <span>개월</span>
+              </label>}
+            </div>
             <label className="upbo-item-visible-toggle"><input type="checkbox" checked={Boolean(itemForm.is_visible)} onChange={e => setItemForm(value => ({ ...value, is_visible: e.target.checked }))}/><span>사용</span></label>
             <button className="admin-primary compact" disabled={busy || adjusting || Boolean(busyItemId)}>{itemId ? '수정 저장' : '추가'}</button>
             {itemId && <button className="admin-secondary compact" type="button" onClick={() => { setItemId(undefined); setItemForm(emptyItem) }}>취소</button>}
@@ -801,7 +827,7 @@ export default function AdminUpboPage() {
 
         <div className="upbo-item-compact-list">
           <AdminSortableList rows={items} disabled={busy || adjusting || Boolean(busyItemId)} onReorder={reorderItems} emptyText="등록된 업보 항목이 없습니다."
-            renderMain={row => <div className="upbo-item-chip-name"><strong>{row.name}</strong></div>}
+            renderMain={row => <div className="upbo-item-chip-name"><strong>{row.name}</strong>{Number(row.expiry_months || 0) > 0 && <small>{row.expiry_months}개월 후 자동 만료</small>}</div>}
             renderActions={row => <>
               <button type="button" title="수정" aria-label={row.name + ' 수정'} onClick={() => { setItemId(row.id); setItemForm({ ...row }) }}><AppIcon name="edit" /></button>
               <button className="danger" type="button" disabled={busy || adjusting || Boolean(busyItemId)} title="삭제" aria-label={row.name + ' 삭제'} onClick={() => void remove('upbo_items', row.id)}><AppIcon name="trash" /></button>
