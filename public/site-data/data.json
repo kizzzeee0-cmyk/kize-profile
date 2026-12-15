@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-15T15:52:29.217Z",
+    "updated_at": "2026-12-15T15:52:45.481Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-15T15:52:25.567Z"
+    "upbo_updated_at": "2026-12-15T15:52:45.481Z"
   },
   "site_settings": [
     {
@@ -3327,6 +3327,15 @@
       "is_visible": true,
       "created_at": "2026-12-15T15:48:51.070Z",
       "updated_at": "2026-12-15T15:48:51.070Z"
+    },
+    {
+      "id": "13f25196-a5a9-4c15-8c3f-25d629d0b7da",
+      "name": "생일 (단컷 2장 + 모션 방셀 + 체키)",
+      "note": "",
+      "sort_order": 30,
+      "is_visible": true,
+      "created_at": "2026-12-15T15:52:45.481Z",
+      "updated_at": "2026-12-15T15:52:45.481Z"
     }
   ],
   "upbo_completions": [
