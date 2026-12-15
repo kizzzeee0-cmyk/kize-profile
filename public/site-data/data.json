@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-15T16:15:00.139Z",
+    "updated_at": "2026-12-15T16:15:06.435Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-15T16:15:00.139Z"
+    "upbo_updated_at": "2026-12-15T16:15:06.435Z"
   },
   "site_settings": [
     {
@@ -2657,7 +2657,7 @@
       "note": "",
       "sort_order": 19,
       "created_at": "2026-12-11T10:20:50.293Z",
-      "updated_at": "2026-12-11T10:20:50.293Z"
+      "updated_at": "2026-12-15T16:15:06.435Z"
     },
     {
       "id": "247a9b81-e743-418f-a5e3-6a1d93ce0e3d",
@@ -3349,7 +3349,8 @@
       "sort_order": 19,
       "is_visible": true,
       "created_at": "2026-12-11T10:14:19.777Z",
-      "updated_at": "2026-12-11T10:14:19.777Z"
+      "updated_at": "2026-12-15T16:15:06.435Z",
+      "expiry_months": 3
     },
     {
       "id": "2a3d614e-d62a-406e-967b-e4d65cf8c3ff",
