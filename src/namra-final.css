@@ -7964,3 +7964,192 @@ button.upbo-reference-card > em {
     border-radius: 20px !important;
   }
 }
+
+
+/* 2026-12-16 upbo avatar alignment + schedule broadcast status */
+/* Upbo popup: force every profile image into a clean 1:1 circle. */
+button.upbo-reference-card .upbo-avatar.reference,
+.upbo-detail-modal-header .upbo-avatar.reference {
+  position: relative !important;
+  display: block !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 auto !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+}
+
+button.upbo-reference-card .upbo-avatar.reference img,
+.upbo-detail-modal-header .upbo-avatar.reference img {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+button.upbo-reference-card .upbo-avatar-fallback,
+.upbo-detail-modal-header .upbo-avatar-fallback {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+}
+
+/* Popup rows: tighter height and a clean shared vertical center for copy / quantity. */
+.upbo-detail-modal-items {
+  padding: 0 16px !important;
+}
+
+.upbo-detail-modal-row {
+  min-height: 44px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 6px 2px !important;
+}
+
+.upbo-detail-modal-copy {
+  align-self: center !important;
+  gap: 2px !important;
+}
+
+.upbo-detail-modal-copy > span {
+  line-height: 1.22 !important;
+}
+
+.upbo-detail-modal-copy > small {
+  line-height: 1.15 !important;
+}
+
+.upbo-detail-modal-row > strong {
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* Public schedule broadcast guide/status. */
+.schedule-broadcast-guide {
+  display: flex !important;
+  align-items: baseline !important;
+  flex-wrap: wrap !important;
+  gap: 6px 10px !important;
+  margin: -2px 0 14px !important;
+  padding: 8px 11px !important;
+  border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--border)) !important;
+  border-radius: 10px !important;
+  background: color-mix(in srgb, var(--brand-faint) 52%, #fff) !important;
+}
+
+.schedule-broadcast-guide strong {
+  color: var(--text) !important;
+  font-size: 11.5px !important;
+  line-height: 1.2 !important;
+}
+
+.schedule-broadcast-guide span {
+  color: var(--muted) !important;
+  font-size: 10.5px !important;
+  line-height: 1.2 !important;
+}
+
+.schedule-cell-event .schedule-broadcast-state {
+  display: block !important;
+  margin-bottom: 1px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  color: color-mix(in srgb, var(--event) 80%, #38404c) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+
+.schedule-cell-event .schedule-broadcast-state.is-off,
+.schedule-upcoming-list > button > span.is-off {
+  color: var(--muted) !important;
+}
+
+.schedule-upcoming-list > button > span {
+  white-space: nowrap !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+}
+
+/* Admin: broadcast status is independent from category and easy to switch. */
+.admin-broadcast-status-field {
+  min-width: 0 !important;
+}
+
+.admin-broadcast-status-options {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+.admin-broadcast-status-options label {
+  min-width: 0 !important;
+  min-height: 50px !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 7px !important;
+  row-gap: 1px !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  cursor: pointer !important;
+}
+
+.admin-broadcast-status-options label.active {
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--border)) !important;
+  background: color-mix(in srgb, var(--brand-faint) 56%, #fff) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 18%, transparent) !important;
+}
+
+.admin-broadcast-status-options label.active.is-off {
+  background: #f7f7f9 !important;
+  border-color: #cfd2d8 !important;
+  box-shadow: inset 0 0 0 1px rgba(110, 115, 125, .08) !important;
+}
+
+.admin-broadcast-status-options input {
+  grid-row: 1 / span 2 !important;
+  margin: 0 !important;
+}
+
+.admin-broadcast-status-options span {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+}
+
+.admin-broadcast-status-options small {
+  color: var(--muted) !important;
+  font-size: 9.5px !important;
+  line-height: 1.15 !important;
+}
+
+@media (max-width: 520px) {
+  .schedule-broadcast-guide {
+    display: grid !important;
+    gap: 3px !important;
+  }
+
+  .admin-broadcast-status-options {
+    grid-template-columns: 1fr !important;
+  }
+}
