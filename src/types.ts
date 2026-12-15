@@ -99,6 +99,7 @@ export type UpboItem = {
   id: string
   name: string
   note: string | null
+  expiry_months?: number | null
   sort_order: number
   is_visible: boolean
   created_at?: string
