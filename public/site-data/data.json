@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-15T15:48:43.097Z",
+    "updated_at": "2026-12-15T15:48:51.070Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-15T15:48:43.097Z"
+    "upbo_updated_at": "2026-12-15T15:48:51.070Z"
   },
   "site_settings": [
     {
@@ -3306,6 +3306,15 @@
       "is_visible": true,
       "created_at": "2026-12-15T15:48:43.097Z",
       "updated_at": "2026-12-15T15:48:43.097Z"
+    },
+    {
+      "id": "a41d4943-6094-4538-bdd8-586f4b631955",
+      "name": "크리스마스 움짤",
+      "note": "",
+      "sort_order": 29,
+      "is_visible": true,
+      "created_at": "2026-12-15T15:48:51.070Z",
+      "updated_at": "2026-12-15T15:48:51.070Z"
     }
   ],
   "upbo_completions": [
