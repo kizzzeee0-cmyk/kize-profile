@@ -197,11 +197,11 @@ export default function WorkPage() {
               const expiry = getExpiryDate(result, item)
               const expiryLabel = formatExpiryDate(expiry)
               return <div className="upbo-detail-modal-row" key={result.id}>
-                <div className="upbo-detail-modal-copy">
+                <div className="upbo-detail-modal-mainline">
                   <span>{result.result_label}</span>
-                  {expiryLabel && <small>{expiryLabel}</small>}
+                  <strong>×{result.quantity}</strong>
                 </div>
-                <strong>×{result.quantity}</strong>
+                {expiryLabel && <small className="upbo-detail-modal-expiry">{expiryLabel}</small>}
               </div>
             })}
         </div>
