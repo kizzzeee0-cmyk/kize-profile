@@ -21,6 +21,7 @@ import AdminSongsPage from './pages/admin/AdminSongsPage'
 import AdminWardrobePage from './pages/admin/AdminWardrobePage'
 import AdminUpboPage from './pages/admin/AdminUpboPage'
 import AdminTextsPage from './pages/admin/AdminTextsPage'
+import AdminMemoryPage from './pages/admin/AdminMemoryPage'
 
 function MetaSync() {
   const { data } = usePublicData()
@@ -83,6 +84,7 @@ export default function App() {
           <Route path="/admin/songs" element={<ProtectedAdmin><AdminSongsPage /></ProtectedAdmin>} />
           <Route path="/admin/wardrobe" element={<ProtectedAdmin><AdminWardrobePage /></ProtectedAdmin>} />
           <Route path="/admin/upbo" element={<ProtectedAdmin><AdminUpboPage /></ProtectedAdmin>} />
+          <Route path="/admin/memory" element={<ProtectedAdmin><AdminMemoryPage /></ProtectedAdmin>} />
           <Route path="/admin/texts" element={<ProtectedAdmin><AdminTextsPage /></ProtectedAdmin>} />
           <Route path="/admin/settings" element={<ProtectedAdmin><AdminSettingsPage /></ProtectedAdmin>} />
           <Route path="*" element={<Navigate to="/" replace />} />
