@@ -17,6 +17,7 @@ import type {
   UpboItem,
   UpboResult,
   SignatureItem,
+  MemoryNote,
 } from '../types'
 
 type CmsStore = Record<string, any>
@@ -239,4 +240,35 @@ export async function searchAlbumArtwork(title: string, artist = '', force = fal
   const payload = await responseJson<AlbumArtworkSearchResult>(response)
   albumSearchCache.set(key, payload)
   return payload
+}
+
+
+export async function fetchAdminMemoryNotes(): Promise<MemoryNote[]> {
+  const response = await fetch(`/api/admin/memory?t=${Date.now()}`, {
+    credentials: 'include',
+    cache: 'no-store',
+  })
+  const payload = await responseJson<{ notes: MemoryNote[] }>(response)
+  return Array.isArray(payload.notes) ? payload.notes : []
+}
+
+export async function saveAdminMemoryNote(note: Partial<MemoryNote>): Promise<MemoryNote> {
+  const response = await fetch('/api/admin/memory', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'save', note }),
+  })
+  const payload = await responseJson<{ note: MemoryNote }>(response)
+  return payload.note
+}
+
+export async function deleteAdminMemoryNote(id: string): Promise<void> {
+  const response = await fetch('/api/admin/memory', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ action: 'delete', id }),
+  })
+  await responseJson<{ ok: boolean }>(response)
 }
