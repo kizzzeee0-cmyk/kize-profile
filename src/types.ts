@@ -131,3 +131,27 @@ export type PublicData = {
   siteTexts: SiteText[]
   signatures: SignatureItem[]
 }
+
+
+export type MemoryTimelineEntry = {
+  id: string
+  date: string
+  text: string
+  created_at?: string
+}
+
+export type MemoryNote = {
+  id: string
+  title: string
+  kind: 'viewer' | 'streamer' | 'content' | 'other'
+  first_met_date: string
+  first_met_context: string
+  related_people: string
+  related_content: string
+  tags: string[]
+  body: string
+  important: boolean
+  timeline: MemoryTimelineEntry[]
+  created_at?: string
+  updated_at?: string
+}
