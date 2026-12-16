@@ -14,6 +14,7 @@ const quick: Array<[string, string, string, AppIconName]> = [
   ['/admin/milestones', '여정 기록 추가', '남라의 여정 관리', 'crown'],
   ['/admin/archive', '클립 / 다시보기', '영상 아카이브 관리', 'play'],
   ['/admin/upbo', '업보 관리', 'SOOP 시청자·룰렛 결과', 'upbo'],
+  ['/admin/memory', '기억 메모', '사람·콘텐츠 개인 기록', 'edit'],
 ]
 
 export default function AdminDashboardPage() {
