@@ -22,6 +22,7 @@ const groups: Array<{ title: string; links: Array<[string, string, AppIconName]>
     ['/admin/milestones', '남라의 여정', 'crown'],
     ['/admin/archive', '클립 · 다시보기', 'play'],
     ['/admin/upbo', '업보 관리', 'upbo'],
+    ['/admin/memory', '기억 메모', 'edit'],
   ]},
   { title: '사이트 설정', links: [
     ['/admin/texts', '문구 관리', 'edit'],
