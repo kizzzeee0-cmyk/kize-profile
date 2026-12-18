@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-18T01:02:41.042Z",
+    "updated_at": "2026-12-18T01:03:13.680Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -1618,6 +1618,18 @@
       "is_visible": true,
       "created_at": "2026-12-18T01:02:17.399Z",
       "updated_at": "2026-12-18T01:02:41.042Z"
+    },
+    {
+      "id": "a1376339-b4c4-48c9-aeca-c0ac41176f1b",
+      "image_url": "/api/media?path=public%2Fsite-media%2Fsignature_items%2F1797555789286-c05df923c0-_______-3301.png",
+      "title": "왕룰렛",
+      "number_text": "330",
+      "description": "상시룰렛 11연차",
+      "important_info": "",
+      "sort_order": 8,
+      "is_visible": true,
+      "created_at": "2026-12-18T01:03:13.680Z",
+      "updated_at": "2026-12-18T01:03:13.680Z"
     }
   ],
   "songs": [
