@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-18T01:09:06.500Z",
+    "updated_at": "2026-12-18T01:10:06.991Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -1597,7 +1597,7 @@
     },
     {
       "id": "d24b8f03-5a36-44d3-9bed-e0c80763f0ae",
-      "image_url": "/api/media?path=public%2Fsite-media%2Fsignature_items%2F1794394370610-4407b40769-_______-12486.png",
+      "image_url": "/api/media?path=public%2Fsite-media%2Fsignature_items%2F1797556155220-d2a871c896-_______-124861.png",
       "title": "많이 사랑해 남라",
       "number_text": "12486",
       "description": "단컷 12장 (모든 의상) + 움짤 3장 + 배너 풀세트 (선택 - 일러스트 / 직접 제작) + 움짤프사 + 남라네컷 + 영상편지 or 손편지",
@@ -1605,7 +1605,7 @@
       "sort_order": 8,
       "is_visible": true,
       "created_at": "2026-11-11T10:52:54.815Z",
-      "updated_at": "2026-12-18T01:04:21.688Z"
+      "updated_at": "2026-12-18T01:10:06.991Z"
     },
     {
       "id": "b6607c3a-81c0-4db6-94ae-9a3731b0355b",
