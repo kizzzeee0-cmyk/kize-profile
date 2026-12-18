@@ -62,11 +62,17 @@ function searchable(note: MemoryNote) {
   ].join(' ').toLocaleLowerCase()
 }
 
+function compactText(value: string, fallback = '') {
+  const text = String(value || '').replace(/\s+/g, ' ').trim()
+  return text || fallback
+}
+
 export default function AdminMemoryPage() {
   const [notes, setNotes] = useState<MemoryNote[]>([])
   const [query, setQuery] = useState('')
   const [kind, setKind] = useState<'all' | MemoryNote['kind']>('all')
   const [importantOnly, setImportantOnly] = useState(false)
+  const [selected, setSelected] = useState<MemoryNote | null>(null)
   const [editing, setEditing] = useState<MemoryNote | null>(null)
   const [tagText, setTagText] = useState('')
   const [timelineDate, setTimelineDate] = useState(() => toDateKey(new Date()))
@@ -91,18 +97,20 @@ export default function AdminMemoryPage() {
   useEffect(() => { void load() }, [])
 
   useEffect(() => {
-    if (!editing) return
+    if (!selected && !editing) return
     const before = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !busy) setEditing(null)
+      if (event.key !== 'Escape' || busy) return
+      if (editing) setEditing(null)
+      else setSelected(null)
     }
     window.addEventListener('keydown', onKey)
     return () => {
       document.body.style.overflow = before
       window.removeEventListener('keydown', onKey)
     }
-  }, [editing, busy])
+  }, [selected, editing, busy])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLocaleLowerCase()
@@ -119,6 +127,7 @@ export default function AdminMemoryPage() {
 
   function openNew() {
     const note = emptyNote()
+    setSelected(null)
     setEditing(note)
     setTagText('')
     setTimelineDate(toDateKey(new Date()))
@@ -127,7 +136,14 @@ export default function AdminMemoryPage() {
     setError(null)
   }
 
-  function openExisting(note: MemoryNote) {
+  function openDetail(note: MemoryNote) {
+    setEditing(null)
+    setSelected(note)
+    setMessage(null)
+    setError(null)
+  }
+
+  function openEdit(note: MemoryNote) {
     setEditing(structuredClone(note))
     setTagText((note.tags || []).join(', '))
     setTimelineDate(toDateKey(new Date()))
@@ -186,8 +202,8 @@ export default function AdminMemoryPage() {
         const exists = current.some(note => note.id === saved.id)
         return exists ? current.map(note => note.id === saved.id ? saved : note) : [saved, ...current]
       })
-      setEditing(structuredClone(saved))
-      setTagText((saved.tags || []).join(', '))
+      setEditing(null)
+      setSelected(saved)
       setMessage('기억 메모를 저장했습니다.')
     } catch (e) {
       setError(e instanceof Error ? e.message : '기억 메모 저장에 실패했습니다.')
@@ -209,6 +225,7 @@ export default function AdminMemoryPage() {
       await deleteAdminMemoryNote(editing.id)
       setNotes(current => current.filter(note => note.id !== editing.id))
       setEditing(null)
+      setSelected(null)
       setMessage('기억 메모를 삭제했습니다.')
     } catch (e) {
       setError(e instanceof Error ? e.message : '기억 메모 삭제에 실패했습니다.')
@@ -229,7 +246,7 @@ export default function AdminMemoryPage() {
     </div>
 
     {message && <Notice>{message}</Notice>}
-    {error && <Notice error>{error}</Notice>}
+    {error && !editing && <Notice error>{error}</Notice>}
 
     <div className="admin-memory-toolbar">
       <label className="admin-memory-search">
@@ -263,29 +280,87 @@ export default function AdminMemoryPage() {
       {loading
         ? <div className="admin-memory-empty">기억 메모를 불러오는 중...</div>
         : filtered.length
-          ? filtered.map(note => <button className="admin-memory-card" type="button" key={note.id} onClick={() => openExisting(note)}>
+          ? filtered.map(note => <button className="admin-memory-card" type="button" key={note.id} onClick={() => openDetail(note)}>
             <div className="admin-memory-card-head">
               <span className="admin-memory-kind">{KIND_LABELS[note.kind]}</span>
               {note.important && <span className="admin-memory-star" aria-label="중요">★</span>}
             </div>
             <strong>{note.title}</strong>
+            <p className="admin-memory-card-preview">{compactText(note.body, note.timeline?.[0]?.text || '기억 메모 내용이 아직 없습니다.')}</p>
             <div className="admin-memory-card-meta">
-              {note.first_met_context && <span>처음 알게 된 곳 · {note.first_met_context}</span>}
-              {note.first_met_date && <span>처음 알게 된 날 · {note.first_met_date}</span>}
+              {(note.first_met_context || note.first_met_date) && <span>
+                처음 · {[note.first_met_context, note.first_met_date].filter(Boolean).join(' · ')}
+              </span>}
               {note.timeline?.[0] && <span>최근 기록 · {note.timeline[0].date}</span>}
             </div>
-            {note.tags?.length > 0 && <div className="admin-memory-tags">{note.tags.slice(0, 5).map(tag => <span key={tag}>#{tag}</span>)}</div>}
-            {note.updated_at && <small className="admin-memory-card-updated">수정 {updatedLabel(note.updated_at)}</small>}
+            {note.tags?.length > 0 && <div className="admin-memory-tags">{note.tags.slice(0, 3).map(tag => <span key={tag}>#{tag}</span>)}</div>}
           </button>)
           : <div className="admin-memory-empty">조건에 맞는 기억 메모가 없습니다.</div>}
     </section>
+
+    {selected && !editing && <>
+      <button className="admin-memory-backdrop" type="button" aria-label="상세보기 닫기" onClick={() => setSelected(null)} />
+      <aside className="admin-memory-viewer" role="dialog" aria-modal="true" aria-label={selected.title + ' 기억 메모 상세'}>
+        <header className="admin-memory-viewer-head">
+          <div>
+            <div className="admin-memory-viewer-kicker">
+              <span className="admin-memory-kind">{KIND_LABELS[selected.kind]}</span>
+              {selected.important && <span className="admin-memory-star">★</span>}
+            </div>
+            <h2>{selected.title}</h2>
+            {selected.updated_at && <small>마지막 수정 {updatedLabel(selected.updated_at)}</small>}
+          </div>
+          <button className="admin-memory-editor-close" type="button" aria-label="닫기" onClick={() => setSelected(null)}>×</button>
+        </header>
+
+        <div className="admin-memory-viewer-body">
+          {(selected.first_met_date || selected.first_met_context || selected.related_people || selected.related_content) && <section className="admin-memory-viewer-summary">
+            {selected.first_met_date && <div><small>처음 알게 된 날짜</small><strong>{selected.first_met_date}</strong></div>}
+            {selected.first_met_context && <div><small>처음 알게 된 곳 / 콘텐츠</small><strong>{selected.first_met_context}</strong></div>}
+            {selected.related_people && <div><small>관련 인물</small><strong>{selected.related_people}</strong></div>}
+            {selected.related_content && <div><small>관련 콘텐츠</small><strong>{selected.related_content}</strong></div>}
+          </section>}
+
+          {selected.tags?.length > 0 && <div className="admin-memory-viewer-tags">
+            {selected.tags.map(tag => <span key={tag}>#{tag}</span>)}
+          </div>}
+
+          <section className="admin-memory-viewer-section">
+            <h3>기억 메모</h3>
+            <div className={'admin-memory-viewer-note ' + (!selected.body.trim() ? 'is-empty' : '')}>
+              {selected.body.trim() || '작성된 기억 메모가 없습니다.'}
+            </div>
+          </section>
+
+          <section className="admin-memory-viewer-section">
+            <div className="admin-memory-viewer-section-head">
+              <h3>기록 타임라인</h3>
+              <small>{selected.timeline?.length || 0}개의 기록</small>
+            </div>
+            <div className="admin-memory-viewer-timeline">
+              {selected.timeline?.length
+                ? selected.timeline.map(entry => <article key={entry.id}>
+                  <time>{entry.date || '날짜 없음'}</time>
+                  <p>{entry.text}</p>
+                </article>)
+                : <div className="admin-memory-viewer-empty">아직 추가 기록이 없습니다.</div>}
+            </div>
+          </section>
+        </div>
+
+        <footer className="admin-memory-viewer-footer">
+          <button className="admin-secondary" type="button" onClick={() => setSelected(null)}>닫기</button>
+          <button className="admin-primary" type="button" onClick={() => openEdit(selected)}>수정</button>
+        </footer>
+      </aside>
+    </>}
 
     {editing && <>
       <button className="admin-memory-backdrop" type="button" aria-label="편집창 닫기" onClick={() => { if (!busy) setEditing(null) }} />
       <form className="admin-memory-editor" onSubmit={save}>
         <header className="admin-memory-editor-head">
           <div>
-            <small>PRIVATE MEMORY</small>
+            <small>PRIVATE MEMORY · EDIT</small>
             <h2>{editing.id ? editing.title || '기억 메모 수정' : '새 기억 메모'}</h2>
           </div>
           <button className="admin-memory-editor-close" type="button" aria-label="닫기" disabled={busy} onClick={() => setEditing(null)}>×</button>
@@ -376,7 +451,7 @@ export default function AdminMemoryPage() {
         <footer className="admin-memory-editor-footer">
           {editing.id && <button className="admin-secondary danger" type="button" disabled={busy} onClick={() => void remove()}>삭제</button>}
           <span className="spacer" />
-          <button className="admin-secondary" type="button" disabled={busy} onClick={() => setEditing(null)}>닫기</button>
+          <button className="admin-secondary" type="button" disabled={busy} onClick={() => setEditing(null)}>취소</button>
           <button className="admin-primary" disabled={busy}>{busy ? '저장 중...' : '저장'}</button>
         </footer>
       </form>
