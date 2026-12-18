@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-18T01:04:09.372Z",
+    "updated_at": "2026-12-18T01:04:21.688Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -1545,7 +1545,7 @@
       "sort_order": 2,
       "is_visible": true,
       "created_at": "2026-11-11T10:52:03.221Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     },
     {
       "id": "26a76623-15c4-4fa1-ad3e-136ed17da9df",
@@ -1554,10 +1554,10 @@
       "number_text": "486",
       "description": "단컷 1장",
       "important_info": "",
-      "sort_order": 3,
+      "sort_order": 4,
       "is_visible": true,
       "created_at": "2026-11-11T10:52:12.820Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     },
     {
       "id": "5fed9972-3024-4711-bd29-92adad861903",
@@ -1566,10 +1566,10 @@
       "number_text": "1434",
       "description": "단컷 3장 +움짤 1장 (의상 택1)",
       "important_info": "",
-      "sort_order": 4,
+      "sort_order": 5,
       "is_visible": true,
       "created_at": "2026-11-11T10:52:25.978Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     },
     {
       "id": "30d02089-8c87-4a09-8ccf-5421038eafbc",
@@ -1578,10 +1578,10 @@
       "number_text": "2834",
       "description": "단컷 4장 +움짤 2장+ 움짤프사 1개 (의상 택2)",
       "important_info": "",
-      "sort_order": 5,
+      "sort_order": 6,
       "is_visible": true,
       "created_at": "2026-11-11T10:52:35.428Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     },
     {
       "id": "88e8430b-23ba-4bf7-bdb1-f5d8f0f7c876",
@@ -1590,10 +1590,10 @@
       "number_text": "5734",
       "description": "단컷 8 + 움짤 3 + 움짤프사 + 남라네컷 1 + 배너 택1 (의상 택3)",
       "important_info": "",
-      "sort_order": 6,
+      "sort_order": 7,
       "is_visible": true,
       "created_at": "2026-11-11T10:52:45.051Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     },
     {
       "id": "d24b8f03-5a36-44d3-9bed-e0c80763f0ae",
@@ -1602,10 +1602,10 @@
       "number_text": "12486",
       "description": "단컷 12장 (모든 의상) + 움짤 3장 + 배너 풀세트 (선택 - 일러스트 / 직접 제작) + 움짤프사 + 남라네컷 + 영상편지 or 손편지",
       "important_info": "",
-      "sort_order": 7,
+      "sort_order": 8,
       "is_visible": true,
       "created_at": "2026-11-11T10:52:54.815Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     },
     {
       "id": "b6607c3a-81c0-4db6-94ae-9a3731b0355b",
@@ -1617,7 +1617,7 @@
       "sort_order": 1,
       "is_visible": true,
       "created_at": "2026-12-18T01:02:17.399Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     },
     {
       "id": "a1376339-b4c4-48c9-aeca-c0ac41176f1b",
@@ -1626,10 +1626,10 @@
       "number_text": "330",
       "description": "상시룰렛 11연차",
       "important_info": "",
-      "sort_order": 8,
+      "sort_order": 3,
       "is_visible": true,
       "created_at": "2026-12-18T01:03:13.680Z",
-      "updated_at": "2026-12-18T01:04:09.372Z"
+      "updated_at": "2026-12-18T01:04:21.688Z"
     }
   ],
   "songs": [
