@@ -8795,3 +8795,289 @@ button.upbo-reference-card .upbo-avatar-fallback,
     grid-row: 2;
   }
 }
+
+
+/* 2026-12-18 memory compact cards + read-only viewer */
+/* Denser memory index: cards should summarize content instead of reserving blank space. */
+.admin-memory-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 9px !important;
+}
+
+.admin-memory-card {
+  min-height: 122px !important;
+  max-height: 154px !important;
+  gap: 5px !important;
+  padding: 11px 12px !important;
+  border-radius: 12px !important;
+}
+
+.admin-memory-card-head {
+  min-height: 22px !important;
+}
+
+.admin-memory-card > strong {
+  margin-top: 1px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}
+
+.admin-memory-card-preview {
+  display: -webkit-box !important;
+  min-height: 30px !important;
+  margin: 1px 0 0 !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  color: var(--body) !important;
+  font-size: 10.5px !important;
+  line-height: 1.42 !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: anywhere !important;
+}
+
+.admin-memory-card-meta {
+  gap: 2px !important;
+  font-size: 9.5px !important;
+  line-height: 1.25 !important;
+}
+
+.admin-memory-tags {
+  gap: 3px !important;
+  margin-top: 1px !important;
+}
+
+.admin-memory-tags span {
+  padding: 2px 5px !important;
+  font-size: 8.5px !important;
+}
+
+/* Existing memory opens in a clean read-only viewer first. */
+.admin-memory-viewer {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  z-index: 1401 !important;
+  width: min(560px, 96vw) !important;
+  height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #fff !important;
+  box-shadow: -18px 0 55px rgba(22, 31, 46, .16) !important;
+}
+
+.admin-memory-viewer-head {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 20px 20px 16px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.admin-memory-viewer-head > div {
+  min-width: 0 !important;
+}
+
+.admin-memory-viewer-kicker {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 24px !important;
+  margin-bottom: 5px !important;
+}
+
+.admin-memory-viewer-head h2 {
+  margin: 0 !important;
+  overflow-wrap: anywhere !important;
+  font-size: 20px !important;
+  line-height: 1.25 !important;
+}
+
+.admin-memory-viewer-head > div > small {
+  display: block !important;
+  margin-top: 5px !important;
+  color: var(--muted) !important;
+  font-size: 9.5px !important;
+}
+
+.admin-memory-viewer-body {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 16px 20px 26px !important;
+}
+
+.admin-memory-viewer-summary {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+.admin-memory-viewer-summary > div {
+  min-width: 0 !important;
+  padding: 10px 11px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: #fbfbfd !important;
+}
+
+.admin-memory-viewer-summary small {
+  display: block !important;
+  margin-bottom: 4px !important;
+  color: var(--muted) !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+}
+
+.admin-memory-viewer-summary strong {
+  display: block !important;
+  color: var(--text) !important;
+  font-size: 11.5px !important;
+  line-height: 1.35 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.admin-memory-viewer-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin: 0 0 16px !important;
+}
+
+.admin-memory-viewer-tags span {
+  padding: 4px 7px !important;
+  border-radius: 7px !important;
+  background: #f5f3fa !important;
+  color: #766a96 !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+}
+
+.admin-memory-viewer-section {
+  padding: 15px 0 !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+.admin-memory-viewer-section:first-of-type {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.admin-memory-viewer-section h3 {
+  margin: 0 0 9px !important;
+  font-size: 12.5px !important;
+}
+
+.admin-memory-viewer-note {
+  min-height: 72px !important;
+  padding: 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: #fcfcfd !important;
+  color: var(--body) !important;
+  font-size: 11.5px !important;
+  line-height: 1.65 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+.admin-memory-viewer-note.is-empty {
+  color: var(--muted) !important;
+}
+
+.admin-memory-viewer-section-head {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 9px !important;
+}
+
+.admin-memory-viewer-section-head h3 {
+  margin: 0 !important;
+}
+
+.admin-memory-viewer-section-head small {
+  color: var(--muted) !important;
+  font-size: 9px !important;
+}
+
+.admin-memory-viewer-timeline {
+  display: grid !important;
+  gap: 7px !important;
+}
+
+.admin-memory-viewer-timeline article {
+  display: grid !important;
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  gap: 10px !important;
+  padding: 9px 10px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: #fbfbfd !important;
+}
+
+.admin-memory-viewer-timeline time {
+  color: var(--brand-strong) !important;
+  font-size: 9.5px !important;
+  font-weight: 800 !important;
+}
+
+.admin-memory-viewer-timeline p {
+  margin: 0 !important;
+  color: var(--body) !important;
+  font-size: 10.5px !important;
+  line-height: 1.45 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+
+.admin-memory-viewer-empty {
+  padding: 24px 12px !important;
+  border: 1px dashed var(--border) !important;
+  border-radius: 10px !important;
+  color: var(--muted) !important;
+  text-align: center !important;
+  font-size: 10px !important;
+}
+
+.admin-memory-viewer-footer {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  padding: 12px 20px 16px !important;
+  border-top: 1px solid var(--border) !important;
+  background: rgba(255,255,255,.97) !important;
+}
+
+@media (min-width: 1450px) {
+  .admin-memory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 260px)) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-memory-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .admin-memory-card {
+    min-height: 112px !important;
+    max-height: none !important;
+  }
+
+  .admin-memory-viewer {
+    width: 100vw !important;
+  }
+
+  .admin-memory-viewer-summary {
+    grid-template-columns: 1fr !important;
+  }
+
+  .admin-memory-viewer-timeline article {
+    grid-template-columns: 1fr !important;
+    gap: 3px !important;
+  }
+}
