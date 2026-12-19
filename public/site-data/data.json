@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-19T08:31:05.702Z",
+    "updated_at": "2026-12-19T08:31:12.349Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -991,6 +991,23 @@
       "is_visible": true,
       "created_at": "2026-12-19T08:31:05.702Z",
       "updated_at": "2026-12-19T08:31:05.702Z"
+    },
+    {
+      "id": "a3454dca-720e-4b2f-82e0-f6ed391bc6cd",
+      "title": "소아온 같이보기",
+      "schedule_date": "2026-12-27",
+      "start_time": "19:00",
+      "end_time": null,
+      "broadcast_status": "on",
+      "category_id": null,
+      "description": "",
+      "participants": "",
+      "related_url": null,
+      "image_url": null,
+      "note": "",
+      "is_visible": true,
+      "created_at": "2026-12-19T08:31:12.349Z",
+      "updated_at": "2026-12-19T08:31:12.349Z"
     }
   ],
   "site_texts": [
