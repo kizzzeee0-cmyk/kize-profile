@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-20T12:48:33.194Z",
+    "updated_at": "2026-12-20T12:49:16.155Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-20T12:48:33.194Z"
+    "upbo_updated_at": "2026-12-20T12:49:16.155Z"
   },
   "site_settings": [
     {
@@ -3311,6 +3311,17 @@
       "sort_order": 21,
       "created_at": "2026-12-20T12:47:38.902Z",
       "updated_at": "2026-12-20T12:47:38.902Z"
+    },
+    {
+      "id": "94aab8a5-d985-4c7b-b229-d0ff90f9157e",
+      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
+      "item_id": "6377ad74-33d8-422d-bdaf-44a6b5723f67",
+      "result_label": "크리스마스 단컷 3장 + 모션방셀 + 펭귄남라 단컷",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 32,
+      "created_at": "2026-12-20T12:49:16.155Z",
+      "updated_at": "2026-12-20T12:49:16.155Z"
     }
   ],
   "upbo_items": [
@@ -5375,6 +5386,18 @@
         "result_id": "6c2bf4cf-6963-4622-92c5-4ade3592ac9c"
       },
       "created_at": "2026-12-20T12:47:38.902Z"
+    },
+    {
+      "id": "0c277b2b-c506-41c6-9b8f-9ea560fcf25c",
+      "action": "manual_increment",
+      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
+      "item_id": "6377ad74-33d8-422d-bdaf-44a6b5723f67",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "94aab8a5-d985-4c7b-b229-d0ff90f9157e"
+      },
+      "created_at": "2026-12-20T12:49:16.155Z"
     }
   ],
   "weflab_mappings": [],
