@@ -5,7 +5,7 @@ import { fetchUpboItems, fetchUpboPeople, fetchUpboResults, fetchUpboUpdatedAt }
 import { usePublicData } from '../lib/PublicDataContext'
 import { makeTextGetter } from '../lib/text'
 import type { UpboItem, UpboPerson, UpboResult } from '../types'
-import { advanceSoopProfileImage, primarySoopProfileUrl } from '../lib/soop'
+import { advanceSoopProfileImage, liveSoopProfileUrl, soopProfileRefreshKey } from '../lib/soop'
 
 function formatUpboUpdatedDate(value: string | null) {
   if (!value) return null
@@ -43,12 +43,21 @@ function formatExpiryDate(date: Date | null) {
   return `${pick('month')}월 ${pick('day')}일까지`
 }
 
-function Avatar({ person }: { person: UpboPerson }) {
+function Avatar({ person, refreshKey }: { person: UpboPerson; refreshKey: string }) {
   return <div className="upbo-avatar reference">
     <img
-      src={person.profile_image_url || primarySoopProfileUrl(person.soop_id)}
+      key={person.soop_id + ':' + refreshKey}
+      data-profile-index="0"
+      src={liveSoopProfileUrl(person.soop_id, refreshKey)}
       alt=""
-      onError={e => { void advanceSoopProfileImage(e.currentTarget, person.soop_id) }}
+      onError={e => {
+        void advanceSoopProfileImage(
+          e.currentTarget,
+          person.soop_id,
+          person.profile_image_url || '',
+          refreshKey,
+        )
+      }}
     />
     <span className="upbo-avatar-fallback">{person.soop_name.slice(0, 1)}</span>
   </div>
@@ -64,6 +73,7 @@ export default function WorkPage() {
   const [query, setQuery] = useState('')
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null)
   const [now, setNow] = useState(() => Date.now())
+  const [profileRefreshKey, setProfileRefreshKey] = useState(() => soopProfileRefreshKey())
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -80,7 +90,14 @@ export default function WorkPage() {
   }, [])
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 60_000)
+    const timer = window.setInterval(() => {
+      const nextNow = Date.now()
+      setNow(nextNow)
+      setProfileRefreshKey(current => {
+        const next = soopProfileRefreshKey(nextNow)
+        return current === next ? current : next
+      })
+    }, 60_000)
     return () => window.clearInterval(timer)
   }, [])
 
@@ -165,7 +182,7 @@ export default function WorkPage() {
             onClick={() => setSelectedPersonId(row.person.id)}
             aria-label={`${row.person.soop_name} 업보 상세 보기`}
           >
-            <Avatar person={row.person} />
+            <Avatar person={row.person} refreshKey={profileRefreshKey} />
             <strong>{row.person.soop_name}</strong>
             <small>@{row.person.soop_id}</small>
             <em>업보 {row.total}</em>
@@ -182,7 +199,7 @@ export default function WorkPage() {
     >
       <section className="upbo-detail-modal" role="dialog" aria-modal="true" aria-label={selectedRow.person.soop_name + ' 업보 상세'}>
         <header className="upbo-detail-modal-header">
-          <Avatar person={selectedRow.person} />
+          <Avatar person={selectedRow.person} refreshKey={profileRefreshKey} />
           <div>
             <strong>{selectedRow.person.soop_name}</strong>
             <small>@{selectedRow.person.soop_id}</small>
