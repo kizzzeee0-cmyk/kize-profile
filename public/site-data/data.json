@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-22T16:55:27.581Z",
+    "updated_at": "2026-12-22T16:55:52.313Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-22T16:55:27.581Z"
+    "upbo_updated_at": "2026-12-22T16:55:52.313Z"
   },
   "site_settings": [
     {
@@ -3280,17 +3280,6 @@
       "updated_at": "2026-12-18T00:48:18.034Z"
     },
     {
-      "id": "6c2bf4cf-6963-4622-92c5-4ade3592ac9c",
-      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
-      "item_id": "28a03c5b-f6a5-4a64-85ca-adc65cbc2beb",
-      "result_label": "프사 그려주기",
-      "quantity": 1,
-      "note": "",
-      "sort_order": 21,
-      "created_at": "2026-12-20T12:47:38.902Z",
-      "updated_at": "2026-12-20T12:47:38.902Z"
-    },
-    {
       "id": "94aab8a5-d985-4c7b-b229-d0ff90f9157e",
       "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
       "item_id": "6377ad74-33d8-422d-bdaf-44a6b5723f67",
@@ -4070,6 +4059,18 @@
       "status": "completed",
       "person_name_encrypted": "v1.t8mPS9hNfm-xM_ywiWlsmf9fsUQNPD050TgMSAATC6dcWz8i",
       "person_soop_id_encrypted": "v1._9um_fe1LDDcusxPMpheQGIDBW2ulLS17XItjTO293yf6Os6TFZNtQ"
+    },
+    {
+      "id": "5bd12273-1cfa-40cf-89e2-a040cff79c0e",
+      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
+      "item_id": "28a03c5b-f6a5-4a64-85ca-adc65cbc2beb",
+      "item_name": "프사 그려주기",
+      "quantity": 1,
+      "completed_at": "2026-12-22T16:55:52.313Z",
+      "reversed_at": null,
+      "status": "completed",
+      "person_name_encrypted": "v1.9jLryMo3q3QmlVY1WckWy71DDS1IxjSKAGPSGF86kM5afbfossxDlQ",
+      "person_soop_id_encrypted": "v1.gE1aKfTbCiLZDOjxWAqzYVIUr-kYO9wlv4EsW2OUeM2Fag"
     }
   ],
   "upbo_audit_log": [
@@ -5584,6 +5585,18 @@
         "completion_id": "852b1841-d66e-4a47-b613-8f07fe77d8db"
       },
       "created_at": "2026-12-22T16:55:27.581Z"
+    },
+    {
+      "id": "f26881d9-4c29-4f17-a5c1-0205019128eb",
+      "action": "complete",
+      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
+      "item_id": "28a03c5b-f6a5-4a64-85ca-adc65cbc2beb",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "completion_id": "5bd12273-1cfa-40cf-89e2-a040cff79c0e"
+      },
+      "created_at": "2026-12-22T16:55:52.313Z"
     }
   ],
   "weflab_mappings": [],
