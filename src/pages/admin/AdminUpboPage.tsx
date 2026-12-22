@@ -3,7 +3,7 @@ import { AdminPanel, FormField, Notice } from '../../components/AdminCommon'
 import { AdminSortableList } from '../../components/AdminSortableList'
 import { AppIcon } from '../../components/AppIcon'
 import { deleteRow, fetchAdminUpboSnapshot, reorderRows, saveRow } from '../../lib/data'
-import { primarySoopProfileUrl } from '../../lib/soop'
+import { advanceSoopProfileImage, liveSoopProfileUrl, primarySoopProfileUrl, soopProfileRefreshKey } from '../../lib/soop'
 import type { UpboItem, UpboPerson, UpboResult } from '../../types'
 
 type UpboCompletion = {
@@ -252,6 +252,7 @@ function MappingRow(props: {
 export default function AdminUpboPage() {
   const [tab, setTab] = useState<'manage' | 'weflab' | 'history'>('manage')
   const [people, setPeople] = useState<UpboPerson[]>([])
+  const [profileRefreshKey, setProfileRefreshKey] = useState(() => soopProfileRefreshKey())
   const [items, setItems] = useState<UpboItem[]>([])
   const [confirmedResults, setResults] = useState<UpboResult[]>([])
   const [pendingChanges, setPendingChanges] = useState<QuantityChange[]>([])
@@ -322,6 +323,16 @@ export default function AdminUpboPage() {
   }
 
   useEffect(() => { void load(); void loadWeflab() }, [])
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setProfileRefreshKey(current => {
+        const next = soopProfileRefreshKey()
+        return current === next ? current : next
+      })
+    }, 60_000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -449,9 +460,6 @@ export default function AdminUpboPage() {
         profile_image_url: primarySoopProfileUrl(soopId) || null,
         sort_order: personId ? personForm.sort_order : people.length + 1,
       }, personId)
-      try {
-        if (saved?.id) await fetch('/api/soop-profile-sync', { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ person_id: saved.id, soop_id: soopId }) })
-      } catch { /* optional */ }
       setPersonForm(emptyPerson); setPersonId(undefined); setMessage('시청자 정보를 저장했습니다.'); await load()
     } catch (e) { setError(e instanceof Error ? e.message : '시청자 저장 실패') }
     finally { setBusy(false) }
@@ -677,13 +685,18 @@ export default function AdminUpboPage() {
             >
               <span className="upbo-admin-viewer-avatar">
                 <img
-                  src={row.person.profile_image_url || primarySoopProfileUrl(row.person.soop_id)}
+                  key={row.person.soop_id + ':' + profileRefreshKey}
+                  data-profile-index="0"
+                  src={liveSoopProfileUrl(row.person.soop_id, profileRefreshKey)}
                   alt=""
                   loading="lazy"
                   onError={e => {
-                    const next = primarySoopProfileUrl(row.person.soop_id)
-                    if (next && e.currentTarget.src !== next) e.currentTarget.src = next
-                    else e.currentTarget.style.display = 'none'
+                    void advanceSoopProfileImage(
+                      e.currentTarget,
+                      row.person.soop_id,
+                      row.person.profile_image_url || '',
+                      profileRefreshKey,
+                    )
                   }}
                 />
               </span>
@@ -752,13 +765,16 @@ export default function AdminUpboPage() {
             >
               <span className="soop-user-search-avatar">
                 <img
-                  src={candidate.profile_image_url || primarySoopProfileUrl(candidate.soop_id)}
+                  src={candidate.profile_image_url || liveSoopProfileUrl(candidate.soop_id, profileRefreshKey)}
                   alt=""
                   loading="lazy"
                   onError={e => {
-                    const next = primarySoopProfileUrl(candidate.soop_id)
-                    if (next && e.currentTarget.src !== next) e.currentTarget.src = next
-                    else e.currentTarget.style.display = 'none'
+                    void advanceSoopProfileImage(
+                      e.currentTarget,
+                      candidate.soop_id,
+                      candidate.profile_image_url || '',
+                      profileRefreshKey,
+                    )
                   }}
                 />
               </span>
