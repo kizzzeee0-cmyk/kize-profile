@@ -64,7 +64,7 @@ function Avatar({ person, refreshKey }: { person: UpboPerson; refreshKey: string
 }
 
 export default function WorkPage() {
-  const { data } = usePublicData()
+  const { data, loading: publicLoading, error: publicError } = usePublicData()
   const t = makeTextGetter(data.siteTexts)
   const [people, setPeople] = useState<UpboPerson[]>([])
   const [items, setItems] = useState<UpboItem[]>([])
@@ -158,6 +158,16 @@ export default function WorkPage() {
     </div>
 
     {error && <StatusMessage tone="error">{error}</StatusMessage>}
+
+    <section className="upbo-pledges" aria-labelledby="upbo-pledges-title">
+      <h2 id="upbo-pledges-title">누적 공약 및 벌칙</h2>
+      {data.pledges.length > 0 ? <ul className="upbo-pledge-list">
+        {data.pledges.map(pledge => <li key={pledge.id}>
+          <strong>{pledge.title}</strong>
+          {pledge.description && <span>{pledge.description}</span>}
+        </li>)}
+      </ul> : <p className="upbo-pledges-empty">{publicLoading ? '불러오는 중...' : publicError ? '목록을 불러오지 못했습니다.' : '등록된 공약 및 벌칙이 없습니다.'}</p>}
+    </section>
 
     <section className="upbo-filter-bar compact public-search-only">
       <label className="diary-search">
