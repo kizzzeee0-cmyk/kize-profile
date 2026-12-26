@@ -118,7 +118,10 @@ export type UpboResult = {
   updated_at?: string
 }
 
+export type UpboPledge = { id: string; title: string; description: string; sort_order: number; is_visible?: boolean }
+
 export type PublicData = {
+  pledges: UpboPledge[]
   settings: SiteSettings | null
   profile: Profile | null
   stats: ProfileStat[]
