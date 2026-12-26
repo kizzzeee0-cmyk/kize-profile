@@ -5,7 +5,7 @@ import { appendUpboAudit, markUpboUpdated } from '../../_lib/upbo.js'
 import { decryptSecret, encryptSecret } from '../../_lib/secret.js'
 
 
-const UPBO_TABLES = new Set(['upbo_people', 'upbo_items', 'upbo_results'])
+const UPBO_TABLES = new Set(['upbo_people', 'upbo_items', 'upbo_results', 'upbo_pledges'])
 
 export async function onRequestGet({ request, env }) {
   const session = await requireAdmin(request, env)
