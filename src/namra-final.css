@@ -9082,7 +9082,7 @@ button.upbo-reference-card .upbo-avatar-fallback,
   }
 }
 
-/* Cumulative pledges / penalties — compact two-column list. */
+/* Cumulative pledges / penalties — compact three-column list. */
 .upbo-pledges {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -9098,7 +9098,7 @@ button.upbo-reference-card .upbo-avatar-fallback,
 }
 .upbo-pledge-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px 8px;
   padding: 0;
   margin: 0;
