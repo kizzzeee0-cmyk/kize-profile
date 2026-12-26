@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-26T17:16:13.250Z",
+    "updated_at": "2026-12-26T17:16:27.891Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-26T17:16:13.250Z"
+    "upbo_updated_at": "2026-12-26T17:16:27.891Z"
   },
   "site_settings": [
     {
@@ -3355,6 +3355,17 @@
       "sort_order": 2,
       "created_at": "2026-12-20T12:51:24.614Z",
       "updated_at": "2026-12-20T12:51:24.614Z"
+    },
+    {
+      "id": "17fc288f-a778-4b60-9b3b-88e04270179e",
+      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
+      "item_id": "92294a9e-7654-4f9d-822b-f1d8237015d1",
+      "result_label": "남리나 산타걸 단컷",
+      "quantity": 1,
+      "note": "",
+      "sort_order": 34,
+      "created_at": "2026-12-26T17:16:27.891Z",
+      "updated_at": "2026-12-26T17:16:27.891Z"
     }
   ],
   "upbo_items": [
@@ -5607,6 +5618,18 @@
         "completion_id": "5bd12273-1cfa-40cf-89e2-a040cff79c0e"
       },
       "created_at": "2026-12-22T16:55:52.313Z"
+    },
+    {
+      "id": "3bfb08d6-fd86-4d7c-8a34-1f8c21005c6c",
+      "action": "manual_increment",
+      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
+      "item_id": "92294a9e-7654-4f9d-822b-f1d8237015d1",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "17fc288f-a778-4b60-9b3b-88e04270179e"
+      },
+      "created_at": "2026-12-26T17:16:27.891Z"
     }
   ],
   "weflab_mappings": [],
