@@ -5777,28 +5777,5 @@
       "preset_refresh_requested_at": null,
       "updated_at": "2026-11-18T21:44:33.420Z"
     }
-  ],
-  "upbo_pledges": [
-    {
-      "id": "initial-pledge-1",
-      "title": "커버곡 발매",
-      "description": "앨더랜드 공약",
-      "sort_order": 1,
-      "is_visible": true
-    },
-    {
-      "id": "initial-pledge-2",
-      "title": "각자 API 똥겜 + 시간 룰렛",
-      "description": "엔더런투게더 공약",
-      "sort_order": 2,
-      "is_visible": true
-    },
-    {
-      "id": "initial-pledge-3",
-      "title": "4인 종겜 핀볼",
-      "description": "엔더런투게더 공약",
-      "sort_order": 3,
-      "is_visible": true
-    }
   ]
 }
