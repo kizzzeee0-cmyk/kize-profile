@@ -4,6 +4,7 @@ import { AdminSortableList } from '../../components/AdminSortableList'
 import { AppIcon } from '../../components/AppIcon'
 import { deleteRow, fetchAdminUpboSnapshot, reorderRows, saveRow } from '../../lib/data'
 import { advanceSoopProfileImage, liveSoopProfileUrl, primarySoopProfileUrl, soopProfileRefreshKey } from '../../lib/soop'
+import { useLiveSoopPeople } from '../../lib/useLiveSoopPeople'
 import type { UpboItem, UpboPerson, UpboResult } from '../../types'
 
 type UpboCompletion = {
@@ -251,7 +252,8 @@ function MappingRow(props: {
 
 export default function AdminUpboPage() {
   const [tab, setTab] = useState<'manage' | 'weflab' | 'history'>('manage')
-  const [people, setPeople] = useState<UpboPerson[]>([])
+  const [storedPeople, setPeople] = useState<UpboPerson[]>([])
+  const people = useLiveSoopPeople(storedPeople)
   const [profileRefreshKey, setProfileRefreshKey] = useState(() => soopProfileRefreshKey())
   const [items, setItems] = useState<UpboItem[]>([])
   const [confirmedResults, setResults] = useState<UpboResult[]>([])

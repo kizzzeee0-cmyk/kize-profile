@@ -6,6 +6,7 @@ import { usePublicData } from '../lib/PublicDataContext'
 import { makeTextGetter } from '../lib/text'
 import type { UpboItem, UpboPerson, UpboResult } from '../types'
 import { advanceSoopProfileImage, liveSoopProfileUrl, soopProfileRefreshKey } from '../lib/soop'
+import { useLiveSoopPeople } from '../lib/useLiveSoopPeople'
 
 function formatUpboUpdatedDate(value: string | null) {
   if (!value) return null
@@ -66,9 +67,14 @@ function Avatar({ person, refreshKey }: { person: UpboPerson; refreshKey: string
 export default function WorkPage() {
   const { data, loading: publicLoading, error: publicError } = usePublicData()
   const t = makeTextGetter(data.siteTexts)
-  const [people, setPeople] = useState<UpboPerson[]>([])
+  const [storedPeople, setPeople] = useState<UpboPerson[]>([])
   const [items, setItems] = useState<UpboItem[]>([])
   const [results, setResults] = useState<UpboResult[]>([])
+  const activePeople = useMemo(() => {
+    const activeIds = new Set(results.map(result => result.person_id))
+    return storedPeople.filter(person => activeIds.has(person.id))
+  }, [storedPeople, results])
+  const people = useLiveSoopPeople(activePeople)
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null)

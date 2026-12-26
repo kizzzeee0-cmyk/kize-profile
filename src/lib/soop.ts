@@ -1,4 +1,4 @@
-const PROFILE_REFRESH_MS = 15 * 60 * 1000
+const PROFILE_REFRESH_MS = 60 * 1000
 
 export function normalizeSoopId(id: string) {
   return id.trim()
