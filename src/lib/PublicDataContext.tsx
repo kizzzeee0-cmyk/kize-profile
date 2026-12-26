@@ -21,6 +21,7 @@ const empty: PublicData = {
   categories: [],
   siteTexts: [],
   signatures: [],
+  pledges: [],
 }
 
 const PublicDataContext = createContext<PublicDataValue | null>(null)
