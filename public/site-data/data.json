@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-26T22:25:09.478Z",
+    "updated_at": "2026-12-26T22:32:11.965Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-26T22:25:09.478Z"
+    "upbo_updated_at": "2026-12-26T22:32:11.965Z"
   },
   "site_settings": [
     {
@@ -2943,11 +2943,11 @@
       "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
       "item_id": "7f320fb6-35e4-4ea4-8738-11f811d2be08",
       "result_label": "움짤프사",
-      "quantity": 2,
+      "quantity": 1,
       "note": "",
       "sort_order": 7,
       "created_at": "2026-12-14T07:54:16.575Z",
-      "updated_at": "2026-12-14T07:54:20.058Z"
+      "updated_at": "2026-12-26T22:32:11.965Z"
     },
     {
       "id": "0b6daf68-8111-41a7-9735-195bb3888e52",
@@ -4126,6 +4126,18 @@
       "status": "completed",
       "person_name_encrypted": "v1.XobTHR02U3rId8Kicjll-rGhd5SdRUV5DT14YfQsnYYzZAQA",
       "person_soop_id_encrypted": "v1.cdhkf-3ZwVZ6BU-IO0paYNrX3-QzuCxOyLTv1icvcQOoGMQ6dRDmUQ"
+    },
+    {
+      "id": "99b59975-8154-4d31-844b-2dce79b4ba47",
+      "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
+      "item_id": "7f320fb6-35e4-4ea4-8738-11f811d2be08",
+      "item_name": "움짤프사",
+      "quantity": 1,
+      "completed_at": "2026-12-26T22:32:11.965Z",
+      "reversed_at": null,
+      "status": "completed",
+      "person_name_encrypted": "v1.aziVHIT-gRVpD25GO106lGl5NunFdY17pPvme1xZ6Q1ZRqHrikbgrQ",
+      "person_soop_id_encrypted": "v1.6tWbsOTF5NV8Iwvptdr9TRX2obWdXJVR-6XnbhoktqKRo_m3HbB8-A"
     }
   ],
   "upbo_audit_log": [
@@ -5748,6 +5760,18 @@
         "completion_id": "9d0c6f29-636d-4a5f-82c5-5d1585f9bc17"
       },
       "created_at": "2026-12-26T22:25:09.478Z"
+    },
+    {
+      "id": "61976c5d-c763-4fff-8bcc-7cb6bc1c1a75",
+      "action": "complete",
+      "person_id": "0bc57efe-a7db-4d31-9256-6d264159b6e9",
+      "item_id": "7f320fb6-35e4-4ea4-8738-11f811d2be08",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "completion_id": "99b59975-8154-4d31-844b-2dce79b4ba47"
+      },
+      "created_at": "2026-12-26T22:32:11.965Z"
     }
   ],
   "weflab_mappings": [],
