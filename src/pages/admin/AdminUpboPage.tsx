@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { AdminPanel, FormField, Notice } from '../../components/AdminCommon'
+import { AdminPanel, CrudEditor, FormField, Notice } from '../../components/AdminCommon'
 import { AdminSortableList } from '../../components/AdminSortableList'
 import { AppIcon } from '../../components/AppIcon'
 import { deleteRow, fetchAdminUpboSnapshot, reorderRows, saveRow } from '../../lib/data'
@@ -660,6 +660,16 @@ export default function AdminUpboPage() {
     </nav>
 
     {tab === 'manage' && <>
+      <CrudEditor
+        table="upbo_pledges"
+        title="누적 공약 및 벌칙"
+        description="공개 업보 페이지 상단의 목록입니다. 시청자별 업보와 별도로 관리합니다."
+        fields={[
+          { key: 'title', label: '공약 및 벌칙 내용', required: true, placeholder: '예: 커버곡 발매' },
+          { key: 'description', label: '출처 (선택)', placeholder: '예: 앨더랜드 공약' },
+          { key: 'sort_order', label: '순서', type: 'number' },
+        ]}
+      />
       <section className="upbo-admin-total-strip" aria-label="전체 시청자 업보 항목별 총합">
         <strong>전체 총합</strong>
         <div>

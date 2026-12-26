@@ -16,6 +16,7 @@ import type {
   UpboPerson,
   UpboItem,
   UpboResult,
+  UpboPledge,
   SignatureItem,
   MemoryNote,
 } from '../types'
@@ -78,6 +79,7 @@ export async function fetchPublicData(): Promise<PublicData> {
     categories: sortRows(visible(store.schedule_categories ?? [])) as ScheduleCategory[],
     siteTexts: [...(store.site_texts ?? [])].sort((a, b) => String(a.group_name || '').localeCompare(String(b.group_name || ''), 'ko') || (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0)) as SiteText[],
     signatures: sortRows(visible(store.signature_items ?? [])) as SignatureItem[],
+    pledges: sortRows(visible(store.upbo_pledges ?? [])) as UpboPledge[],
   }
 }
 

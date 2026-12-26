@@ -9081,3 +9081,54 @@ button.upbo-reference-card .upbo-avatar-fallback,
     gap: 3px !important;
   }
 }
+
+/* Cumulative pledges / penalties — independent of viewer upbo. */
+.upbo-pledges {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 20px;
+  margin: 0 0 20px;
+}
+.upbo-pledges h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+}
+.upbo-pledge-list {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.upbo-pledge-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.upbo-pledge-list strong { font-size: 14px; line-height: 1.5; color: var(--text); min-width: 0; }
+.upbo-pledge-list span {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--brand-strong, var(--muted));
+  background: var(--brand-soft);
+  padding: 3px 9px;
+  border-radius: 7px;
+  max-width: 100%;
+}
+.upbo-pledges-empty { margin: 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) {
+  .upbo-pledges { padding: 14px 12px; }
+  .upbo-pledges h2 { font-size: 16px; }
+  .upbo-pledge-list li { padding: 9px 11px; }
+}
