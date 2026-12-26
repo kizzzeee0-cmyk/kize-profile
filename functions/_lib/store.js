@@ -15,7 +15,17 @@ export function isAllowedTable(table) {
   return TABLES.includes(String(table || ''))
 }
 
+// Initialize only stores that predate this feature. An explicitly empty list stays empty.
+const INITIAL_PLEDGES = [
+  { id: 'initial-pledge-1', title: '커버곡 발매', description: '앨더랜드 공약', sort_order: 1, is_visible: true },
+  { id: 'initial-pledge-2', title: '각자 API 똥겜 + 시간 룰렛', description: '엔더런투게더 공약', sort_order: 2, is_visible: true },
+  { id: 'initial-pledge-3', title: '4인 종겜 핀볼', description: '엔더런투게더 공약', sort_order: 3, is_visible: true },
+]
+
 function normalizeStoreShape(data) {
+  if (!Object.prototype.hasOwnProperty.call(data, 'upbo_pledges')) {
+    data.upbo_pledges = INITIAL_PLEDGES.map(row => ({ ...row }))
+  }
   for (const table of TABLES) if (!Array.isArray(data[table])) data[table] = []
   if (!data.meta || typeof data.meta !== 'object') data.meta = {}
   return data
