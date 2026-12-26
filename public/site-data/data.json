@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "storage": "github-json",
-    "updated_at": "2026-12-26T17:16:50.315Z",
+    "updated_at": "2026-12-26T17:17:03.524Z",
     "migration_pending": false,
     "migration_note": "One-time import from the existing Supabase project. Remove old Supabase variables only after this becomes false.",
     "migrated_from": "supabase",
@@ -27,7 +27,7 @@
       "wardrobe_items"
     ],
     "failed_tables": [],
-    "upbo_updated_at": "2026-12-26T17:16:50.315Z"
+    "upbo_updated_at": "2026-12-26T17:17:03.524Z"
   },
   "site_settings": [
     {
@@ -3383,11 +3383,11 @@
       "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
       "item_id": "54c19af6-08d5-42ac-a5ba-198c61970f26",
       "result_label": "크리스마스 단컷",
-      "quantity": 1,
+      "quantity": 2,
       "note": "",
       "sort_order": 28,
       "created_at": "2026-12-26T17:16:50.315Z",
-      "updated_at": "2026-12-26T17:16:50.315Z"
+      "updated_at": "2026-12-26T17:17:03.524Z"
     }
   ],
   "upbo_items": [
@@ -5688,6 +5688,18 @@
         "result_id": "6be3b17a-ee93-45f3-a70d-d14a7397cbc6"
       },
       "created_at": "2026-12-26T17:16:50.315Z"
+    },
+    {
+      "id": "40bbf2e1-a65d-4f05-a8cf-3b44f25a5cf7",
+      "action": "manual_increment",
+      "person_id": "9c774e63-ae12-4ed2-911c-3b40a559160f",
+      "item_id": "54c19af6-08d5-42ac-a5ba-198c61970f26",
+      "quantity": 1,
+      "source": "admin",
+      "detail": {
+        "result_id": "6be3b17a-ee93-45f3-a70d-d14a7397cbc6"
+      },
+      "created_at": "2026-12-26T17:17:03.524Z"
     }
   ],
   "weflab_mappings": [],
